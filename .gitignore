@@ -1,0 +1,12 @@
+.DS_Store
+.env
+.env.*
+.venv/
+__pycache__/
+*.pyc
+wandb/
+checkpoints/
+data/
+outputs/
+*.ckpt
+*.safetensors
