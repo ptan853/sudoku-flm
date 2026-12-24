@@ -1,0 +1,34 @@
+{
+  "revision": "30def79976ca3b1cdcb5fcbfa0165524e44001de",
+  "difficulty": "medium",
+  "config": {
+    "seed": 42,
+    "train": 48000,
+    "validation": 2000,
+    "dev_seed": 1000000,
+    "dev": 1000
+  },
+  "splits": {
+    "train": {
+      "count": 48000,
+      "clues": {
+        "35": 48000
+      },
+      "sha256": "718dc4820d81ac31d2f2a80cebcf134c05670b7bf4fc94d8b6d2a78327e12c25"
+    },
+    "validation": {
+      "count": 2000,
+      "clues": {
+        "35": 2000
+      },
+      "sha256": "de65a280fcf1a7401910b9e4013e45d8fbcb93242e94af2ea94b9eb065c9240f"
+    },
+    "dev": {
+      "count": 1000,
+      "clues": {
+        "35": 1000
+      },
+      "sha256": "a04398d6539516ef8271e26bf85d36a537e636fa18cb2ad645f0af628b391619"
+    }
+  }
+}
