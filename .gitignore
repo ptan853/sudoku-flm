@@ -10,3 +10,9 @@ data/
 outputs/
 *.ckpt
 *.safetensors
+.upstream/
+.uv-cache/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+expenses/

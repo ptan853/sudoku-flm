@@ -1,0 +1,19 @@
+{
+  "kind": "smoke_only",
+  "revision": "30def79976ca3b1cdcb5fcbfa0165524e44001de",
+  "device": "cpu",
+  "precision": "fp32",
+  "torch": "2.7.0",
+  "python": "3.12.3",
+  "seed": 1,
+  "parameters": 28559116,
+  "train_examples": 4,
+  "updates": 1,
+  "loss": 2.4849069118499756,
+  "update_seconds": 0.5674359579570591,
+  "steps": 180,
+  "dev_examples": 2,
+  "dev_correct": 0,
+  "sampling_seconds": 11.145259541925043,
+  "gpu_hours": 0
+}

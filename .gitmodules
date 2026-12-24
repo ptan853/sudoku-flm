@@ -1,0 +1,3 @@
+[submodule "third_party/s-flm"]
+	path = third_party/s-flm
+	url = https://github.com/jdeschena/s-flm.git

@@ -1,0 +1,29 @@
+# Task 2 protocol. Only data.toml controls generation.
+[protocol]
+difficulties = ["easy", "medium", "hard"]
+updates_per_model = 20000
+effective_batch = 256
+sampling_steps = 180
+generations_per_puzzle = 1
+metric = "exact_match_89"
+model_selection_split = "dev"
+final_split = "validation"
+
+# Reference controls for our comparison, not additional exam requirements.
+[baseline]
+revision = "30def79976ca3b1cdcb5fcbfa0165524e44001de"
+model = "tiny-flm"
+algorithm = "flm"
+sampler = "flm_euler"
+layers = 8
+hidden_size = 512
+heads = 8
+seed = 1
+ema = 0.9999
+learning_rate = 0.0003
+warmup_steps = 2500
+
+[paper_percent]
+easy = 94.2
+medium = 82.7
+hard = 44.5

@@ -1,0 +1,13 @@
+[benchmark]
+seed = 42
+train = 48000
+validation = 2000
+dev_seed = 1000000
+dev = 1000
+
+[smoke]
+seed = 42
+train = 4
+validation = 2
+dev_seed = 1000000
+dev = 2
