@@ -17,7 +17,7 @@ uv run sudoku-data generate --profile smoke
 uv run sudoku-data check --profile smoke
 ```
 
-[已有 CPU 验证记录](experiments/cpu-smoke.json)仅用于确认流程。正式训练前先用 `nvidia-smi` 核对显卡与可用显存，再配置 CUDA 版 PyTorch 和官方训练依赖。当前 `probe` 只跑 CPU，尚未接入正式 Lightning 训练。建议先在小样本上验证 CUDA 更新、断点恢复和开发集采样，记录峰值显存与吞吐量。6 GB 显存可从单卡微批量 16、梯度累积 16 次开始测试。
+[已有 CPU 验证记录](experiments/cpu-smoke.json)仅用于确认流程。正式训练前先用 `nvidia-smi` 核对显卡与可用显存，再配置 CUDA 版 PyTorch 和官方训练依赖。`probe` 仅用于 CPU 检查。GPU 训练使用下文的 Lightning 入口。建议先在小样本上验证 CUDA 更新、断点恢复和开发集采样，记录峰值显存与吞吐量。6 GB 显存可从单卡微批量 16、梯度累积 16 次开始测试。
 
 ### 项目框架
 
@@ -25,12 +25,12 @@ uv run sudoku-data check --profile smoke
 
 | 环节 | 采用的实现 | 当前进度 |
 |---|---|---|
-| 环境 | Python 3.12、uv、`uv.lock` | 已配置数据处理、测试和可选 CPU 验证依赖 |
+| 环境 | Python 3.12、uv、`uv.lock` | GPU 另装 configs/gpu-requirements.txt |
 | 数据 | 官方生成器 + 本项目的 JSONL、开发集和校验逻辑 | 已接入 |
-| 基线训练 | 官方 FLM-DiT、Gaussian Flow、交叉熵、Lightning 和 Hydra | CPU 已验证一次更新，正式 Lightning 训练待验证 |
-| 采样与评测 | 官方 Euler 采样器、末步 argmax、整盘精确匹配 | 已在 CPU 小样本上验证 180 步采样及判分 |
+| 基线训练 | 官方 FLM-DiT、Gaussian Flow、交叉熵、Lightning 和 Hydra | 已验证单卡 BF16 训练和断点恢复 |
+| 采样与评测 | 官方 Euler 采样器、末步 argmax、整盘精确匹配 | 已验证 GPU 开发集 180 步采样及判分 |
 | 算法改进 | 继承官方 FLM 或采样器，只覆盖实验需要改动的方法 | 待确定 |
-| 实验记录 | Lightning 回调记录配置、步数、耗时、GPU 型号及 GPU 小时 | 待接入 |
+| 实验记录 | Lightning 回调记录配置、步数、耗时、GPU 型号及 GPU 小时 | 已接入 TensorBoard、CSV 和费用估算 |
 
 官方训练和评测脚本默认读取上游数据缓存。本地验证单独读取 JSONL。后续训练用 `train`，调参用 `dev`，最终评测用 `validation`。
 
@@ -94,12 +94,45 @@ uv run --locked --group probe python -m sudoku_flm.probe
 
 ### 对照规则
 
-[实验协议](configs/benchmark.toml)的 `protocol` 记录主实验要求，`baseline` 记录选用的上游默认值。该文件用于检查约定，尚未接入正式训练入口。
+[实验协议](configs/benchmark.toml)的 `protocol` 记录主实验要求，`baseline` 记录选用的上游默认值。GPU 入口读取其中的步数、批量、采样步数和基线配置。
 
 - 每档独立随机初始化，三档使用相同算法改动。保持数据划分、更新次数、有效批量、采样预算和判分方式一致。显存不足时可用梯度累积。
 - 基线采用 8 层、512 隐藏维、8 个注意力头，词表 12，序列长度 180。模型种子 1 与数据种子 42 分开记录。默认 AdamW、学习率 0.0003、预热 2,500 步、EMA 0.9999。若研究改动涉及其中某项，单独说明，结构改动须保持参数量相近。
 - 仅用开发集选择方案和检查点。锁定方案后每档在 2,000 道最终评测题上逐题生成一次，记录实际参数量、更新次数、GPU 型号、GPU 小时及运行命令。论文成绩与本地实测分列。
 - [上游未发布数独权重](https://github.com/jdeschena/s-flm/blob/30def79976ca3b1cdcb5fcbfa0165524e44001de/README.md#L17)。原始 FLM 对照使用论文表 1，如需独立复测，须先获得对应难度的训练权重。
+
+### GPU 训练与可视化
+
+在 Linux x86_64、Python 3.12、支持 BF16 的单卡上运行。首次安装使用以下命令。已有环境只需激活，直接运行 Python，避免 `uv sync` 清理额外安装的 CUDA 训练依赖。
+
+```bash
+uv sync --locked --group probe
+uv pip install -r configs/gpu-requirements.txt
+source .venv/bin/activate
+uv pip check
+```
+
+在仓库根目录执行。先按第 2 节准备对应数据。以下命令重复使用 Easy 的 4 道训练题，仅检查速度和可视化。将单价改为平台实际报价。
+
+```bash
+python -m sudoku_flm.train --profile smoke --run preflight --difficulty easy \
+  --steps 200 --dev-every 100 --save-every 100 --hourly-cny 2.68
+tensorboard --logdir outputs --host 127.0.0.1 --port 6006
+```
+
+在 VS Code 远程窗口的 Ports 面板转发 6006，或在 Mac 上执行 `ssh -N -L 127.0.0.1:16006:127.0.0.1:6006 sudoku-gpu` 后访问 http://127.0.0.1:16006 。TensorBoard 只读事件文件，无需登录 W&B。
+
+正式基线示例（须先生成对应难度的 benchmark 数据）：
+
+```bash
+python -m sudoku_flm.train --profile benchmark --difficulty easy --run baseline --hourly-cny 2.68
+```
+
+- 每档独立启动。默认 20,000 次更新，有效批量 256。单卡显存不足时可用 `--micro-batch 64` 累积 4 次。训练数据按种子洗牌，跨轮保留尾批。直接复用官方 FLM 损失、LUT、AdamW、学习率调度、EMA 和 Euler 采样。上游通用文本困惑度指标不参与训练。
+- 每 10 步记录更新后的进度及该次更新的损失、学习率、裁剪前梯度范数。吞吐量不含开发集评测及保存。默认每 1,000 步和结束时用 EMA 在固定的前 64 道 dev 题上检查，最多取实际题数。每题 180 次模型调用，完整匹配含分隔符。开发集抽样不读取 validation，不能填入论文对比表。
+- 输出在 `outputs/<profile>/<run>/<difficulty>/`。查看 `metrics.csv`、`tensorboard/`、`samples/`、`cost.json`、`config.yaml` 和 `run.json`。棋盘以蓝色表示正确保留的提示，绿色表示正确填空，红色表示错误，问号表示非数字。中间图展示连续状态逐位置取最大值的结果。平均错误数只统计待填格。
+- 默认每 5,000 步和结束时保存 `checkpoints/last.ckpt`，周期检查点另按步数保留。重启时在原命令后加 `--resume`，`--steps` 是目标总步数，必须大于已保存步数。只加载自己生成的可信检查点。新实验换 `--run`，避免覆盖。
+- GPU 小时按单卡训练程序运行时间估算，含开发集评估和保存，不含租机空闲、准备环境和进程间隔。报销以平台账单为准。
 
 ## 5. 改进方法
 

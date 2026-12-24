@@ -2,6 +2,7 @@
 
 import hashlib
 import importlib.util
+import sys
 from pathlib import Path
 
 REVISION = "30def79976ca3b1cdcb5fcbfa0165524e44001de"
@@ -21,5 +22,7 @@ def generator(root=UPSTREAM):
         raise ValueError(f"Unexpected upstream source at {path}")
     spec = importlib.util.spec_from_file_location("sudoku_generator", path)
     module = importlib.util.module_from_spec(spec)
+    # Pool workers on Linux resolve _generate_one by module name.
+    sys.modules[spec.name] = module
     exec(compile(source, str(path), "exec"), module.__dict__)
     return module.generate_sudoku_dataset

@@ -28,10 +28,19 @@ def settings(profile):
     return cfg
 
 
-def generate(cfg, difficulty):
+def generate(cfg, difficulty, workers=1):
     make = generator()
-    splits = make(cfg["train"], cfg["validation"], difficulty, cfg["seed"], Layout)
-    splits["dev"] = make(cfg["dev"], 0, difficulty, cfg["dev_seed"], Layout)["train"]
+    splits = make(
+        cfg["train"],
+        cfg["validation"],
+        difficulty,
+        cfg["seed"],
+        Layout,
+        num_workers=workers,
+    )
+    splits["dev"] = make(
+        cfg["dev"], 0, difficulty, cfg["dev_seed"], Layout, num_workers=workers
+    )["train"]
     return splits
 
 
@@ -57,13 +66,13 @@ def audit(folder, cfg, difficulty):
     return dict(revision=REVISION, difficulty=difficulty, config=cfg, splits=stats)
 
 
-def prepare(folder, cfg, difficulty):
+def prepare(folder, cfg, difficulty, workers=1):
     if folder.exists():
         raise FileExistsError(f"{folder} already exists. Use check to verify it.")
     folder.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=folder.parent) as tmp:
         stage = Path(tmp)
-        for name, split in generate(cfg, difficulty).items():
+        for name, split in generate(cfg, difficulty, workers).items():
             with (stage / f"{name}.jsonl").open("w") as file:
                 for ids, mask in zip(
                     split["input_ids"], split["attention_mask"], strict=True
@@ -92,12 +101,22 @@ def main():
     parser.add_argument("action", choices=("generate", "check"))
     parser.add_argument("--profile", choices=("smoke", "benchmark"), default="smoke")
     parser.add_argument("--difficulty", choices=(*DIFFICULTIES, "all"), default="all")
+    parser.add_argument(
+        "--workers", type=int, default=1, help="Ordered generator workers (Linux fork)"
+    )
     args = parser.parse_args()
+    if args.workers < 1:
+        parser.error("workers must be positive")
+    if args.workers > 1:
+        import multiprocessing as mp
+
+        if mp.get_start_method() != "fork":
+            parser.error("Use --workers 1 on non-fork platforms")
     cfg = settings(args.profile)
     for difficulty in DIFFICULTIES if args.difficulty == "all" else [args.difficulty]:
         folder = Path("data") / args.profile / difficulty
         if args.action == "generate":
-            prepare(folder, cfg, difficulty)
+            prepare(folder, cfg, difficulty, args.workers)
         else:
             check(folder, cfg, difficulty)
         print(f"{folder} OK")
