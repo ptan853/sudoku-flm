@@ -3,8 +3,9 @@
 import csv
 import hashlib
 import json
-import torch
 from pathlib import Path
+
+import torch
 
 from safetensors import safe_open
 
@@ -25,7 +26,9 @@ def verify(tag):
     weights = Path("checkpoints/hard-v1") / f"{tag}.safetensors"
     receipt = (export / f"{tag}.sha256").read_text().splitlines()
     expected = {line.split()[1]: line.split()[0] for line in receipt}
-    for path in (weights, export / f"{tag}.tar.gz"):
+    # Raw logs are retained locally. The release includes only the audit inputs.
+    archive = export / f"{tag}.tar.gz"
+    for path in ([weights, archive] if archive.exists() else [weights]):
         with path.open("rb") as f:
             assert hashlib.file_digest(f, "sha256").hexdigest() == expected[path.name]
     name = "rope-v1" if tag == "R" else f"count-v1-{tag}-{record['weight']}"

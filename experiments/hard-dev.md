@@ -35,3 +35,13 @@ uv run --group probe python experiments/count-v1/compare.py
 ```
 
 归档包括逐题预测、五组评测摘要、训练曲线、配置与梯度诊断。五个 safetensors 文件保存评测使用的 EMA 模型，不含优化器状态。加载后直接推理，避免再用初始化的 EMA 覆盖权重。R 使用 GridFLM。完整续训检查点保留在云端数据盘。
+
+## 算力与备份
+
+五组训练及开发集评测共 5.589 卡时，按单卡 RTX 4090 每小时 2.68 元估算 14.98 元。[分组用量及 SHA-256](count-v1/compute.csv)由训练与评测计时生成。噪声诊断的 60 次采样另用 0.539 卡时。以上估计不包含环境准备、梯度诊断、空闲和备份等时间，报销以平台账单为准。
+
+从[私有仓库的实验附件](https://github.com/ptan853/sudoku-flm/releases/tag/hard-dev-v1)获取 dev-evidence.zip 和五份 EMA 权重。把压缩包解压到项目根目录，权重放在 checkpoints/hard-v1 下。以下命令会检查 SHA-256、逐组严格加载 CPU 模型的主干权重、检查数值有限性并重算用量。
+
+```sh
+uv run --group probe --with safetensors==0.5.2 python experiments/count-v1/verify_exports.py
+```
