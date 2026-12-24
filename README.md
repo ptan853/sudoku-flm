@@ -4,6 +4,8 @@
 
 以非自回归的 Gaussian Flow Language Model（FLM）为基线，提出并实现一项算法改进，检验其对三档数独整盘准确率和计算开销的影响。主实验须改变算法规则，仅调整已有超参数不满足要求。
 
+[基线复现](experiments/repro-v1/README.md) · [噪声敏感性](experiments/noise-v1/README.md) · [Hard 开发集对照与分析](experiments/hard-dev.md)
+
 ### Windows 接手
 
 建议在 WSL2 Ubuntu 中使用 Git 和 uv。登录有私有仓库权限的 GitHub 账号后执行以下命令。

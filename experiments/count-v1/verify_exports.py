@@ -1,0 +1,66 @@
+"""Verify local EMA exports and record measured compute for the Hard ablation."""
+
+import csv
+import hashlib
+import json
+import torch
+from pathlib import Path
+
+from safetensors import safe_open
+
+from sudoku_flm.probe import load_cpu
+from sudoku_flm.grid_rope import GridRotary
+from omegaconf import OmegaConf
+
+here = Path(__file__).resolve().parent
+out = Path("outputs/count-v1")
+
+
+def verify(tag):
+    record = json.loads((out / f"{tag}.json").read_text())
+    train = record["training"]
+    assert record["mode"] == tag and train["status"] == "completed"
+    assert train["step"] == 20000
+    export = out / "export"
+    weights = Path("checkpoints/hard-v1") / f"{tag}.safetensors"
+    receipt = (export / f"{tag}.sha256").read_text().splitlines()
+    expected = {line.split()[1]: line.split()[0] for line in receipt}
+    for path in (weights, export / f"{tag}.tar.gz"):
+        with path.open("rb") as f:
+            assert hashlib.file_digest(f, "sha256").hexdigest() == expected[path.name]
+    name = "rope-v1" if tag == "R" else f"count-v1-{tag}-{record['weight']}"
+    cfg = OmegaConf.load(Path("outputs/benchmark") / name / "hard/config.yaml")
+    cls, _, _ = load_cpu()
+    model = cls(cfg, 12)
+    if tag == "R":
+        model.rotary_emb = GridRotary()
+    with safe_open(weights, framework="pt", device="cpu") as file:
+        assert file.metadata()["source_sha256"] == record["checkpoint"]
+        assert file.metadata()["mode"] == tag
+        state = {
+            k.removeprefix("backbone."): file.get_tensor(k)
+            for k in file.keys()
+            if k.startswith("backbone.")
+        }
+        assert all(torch.isfinite(v).all() for v in state.values())
+        model.load_state_dict(state, strict=True)
+    total = train["system/gpu_hours"] + record["eval_seconds"] / 3600
+    return dict(
+        model=tag,
+        train_hours=round(train["system/gpu_hours"], 6),
+        eval_seconds=round(record["eval_seconds"], 3),
+        gpu_hours=round(total, 6),
+        estimated_cny=round(train["hourly_cny"] * total, 4),
+        checkpoint_sha256=record["checkpoint"],
+        ema_sha256=expected[weights.name],
+    )
+
+
+if __name__ == "__main__":
+    rows = [verify(tag) for tag in "ABPMR"]
+    with (here / "compute.csv").open("w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    print("GPU hours", sum(r["gpu_hours"] for r in rows))
+    print("Estimated CNY", sum(r["estimated_cny"] for r in rows))
