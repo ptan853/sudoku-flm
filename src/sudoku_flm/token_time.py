@@ -32,6 +32,8 @@ def heads(net, x, times):
         shift, scale = final.adaLN_modulation(c).chunk(2, -1)
         h = modulate_fused(final.norm_final(h), shift, scale)
         logits = final.linear(h)
+    if not hasattr(net, "correctness"):
+        return logits.float(), None
     # FP32 matters for probabilities approaching 0.999.
     with torch.amp.autocast("cuda", enabled=False):
         confidence = net.correctness(h.detach().float()).squeeze(-1)
@@ -96,7 +98,11 @@ class TokenSampler:
         logits, head = heads(model.backbone, state.xt, state.times)
         p = logits.softmax(-1)
         conf, choice = p.max(-1)
-        score = head.sigmoid()
+        score = head.sigmoid() if head is not None else None
+        if self.mode == "head" and score is None:
+            raise ValueError("Head scheduling requires a correctness head")
+        if self.mode not in ("sync", "head", "max"):
+            raise ValueError(self.mode)
         old = state.gamma
         step = state.step_idx + 1
         floor = state.grid[step]

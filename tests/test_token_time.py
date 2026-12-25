@@ -76,3 +76,49 @@ def test_finish_is_absorbing(monkeypatch):
     assert state.finish[0, 91:93].tolist() == [1, 3]
     assert torch.equal(state.xt[:, :91], x)
     assert (state.xt[:, 100::10] == 10).all()
+
+
+def test_max_scheduler_without_auxiliary_head():
+    from sudoku_flm.token_time import TokenSampler
+
+    torch.manual_seed(42)
+    p = Probe()
+    p.backbone = net = p.net
+    net.rotary_emb = GridRotary()
+    net.correctness = torch.nn.Linear(512, 1)
+    net.eval()
+    p.forward_lut = p.reverse_lut = torch.linspace(0, 1, 101)
+    x = torch.randn(1, 180, 12)
+    t = torch.rand(1, 180)
+    with torch.no_grad():
+        for name, param in net.named_parameters():
+            if "adaLN_modulation" in name or "output_layer.linear" in name:
+                param.normal_(0, 0.02)
+        before, score = heads(net, x, t)
+        assert score is not None
+        sampler = TokenSampler(p.sampler, mode="max")
+        prefix = torch.ones((1, 91), dtype=torch.long)
+        prefix[:, 10:90:10] = 10
+
+        def run():
+            torch.manual_seed(24)
+            state = sampler.init_state(
+                p,
+                1,
+                num_steps=3,
+                prefix_tokens=prefix,
+                prefix_lengths=torch.tensor([91]),
+            )
+            while not state.done:
+                sampler.step(p, state)
+            return state
+
+        dual = run()
+        del net.correctness
+        after, score = heads(net, x, t)
+        assert score is None and torch.equal(before, after)
+        single = run()
+        assert torch.equal(dual.xt, single.xt)
+        assert torch.equal(dual.finish, single.finish)
+        assert single.nfe == 3
+        assert sum(v.numel() for v in net.parameters()) == 28559116
