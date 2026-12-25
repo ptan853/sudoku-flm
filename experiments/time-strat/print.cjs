@@ -1,0 +1,33 @@
+// Run with Node, Playwright and Chrome installed. No server or internet needed.
+const { chromium } = require('playwright')
+const { pathToFileURL } = require('node:url')
+const fs = require('node:fs')
+const assert = require('node:assert/strict')
+;(async () => {
+  const browser = await chromium.launch({channel:'chrome',headless:true})
+  try {
+    fs.mkdirSync('outputs/paper',{recursive:true})
+    const page = await browser.newPage({viewport:{width:1200,height:1000},offline:true})
+    await page.goto(pathToFileURL('docs/report.html').href)
+    await page.evaluate(()=>document.fonts.ready)
+    await page.screenshot({path:'outputs/paper/desktop.png'})
+    await page.setViewportSize({width:390,height:844})
+    await page.screenshot({path:'outputs/paper/mobile.png'})
+    await page.getByLabel('章节').selectOption('s06')
+    await page.locator('#conf').fill('9990')
+    assert.equal(await page.locator('output').textContent(),'100.0%')
+    await page.getByText('字 ＋',{exact:true}).click()
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    await page.reload()
+    await page.setViewportSize({width:1100,height:1000})
+    await page.emulateMedia({media:'print'})
+    const gaps = await page.locator('section').evaluateAll(nodes=>nodes.map(n=>{
+      const foot=n.querySelector('footer')
+      return Math.floor(foot.getBoundingClientRect().top-foot.previousElementSibling.getBoundingClientRect().bottom)
+    }))
+    console.log('Print clearance (px)',gaps)
+    await page.pdf({path:'outputs/paper/sudoku-flm.pdf',printBackground:true,preferCSSPageSize:true,tagged:true,outline:true})
+    assert(gaps.every(g=>g>=8))
+    fs.copyFileSync('outputs/paper/sudoku-flm.pdf','docs/sudoku-flm.pdf')
+  } finally {await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

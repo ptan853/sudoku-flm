@@ -1,0 +1,58 @@
+# 复现与核验
+
+## 从干净仓库开始
+
+在 Linux x86_64、Python 3.12、支持 BF16 的 NVIDIA GPU 环境中，从项目根目录执行。使用 Git 克隆时先初始化上游子模块。源码压缩包已包含上游文件，解压后跳过第一行。GPU 依赖含特定 PyTorch 版本的 FlashAttention wheel，按 [GPU 环境清单](../configs/gpu-requirements.txt) 安装。完整训练与仅复核已有成绩是两条独立路径。
+
+```bash
+git submodule update --init --recursive
+uv sync --locked --group probe
+uv pip install -r configs/gpu-requirements.txt
+source environment/activate.sh
+uv pip check
+python -m pytest -q
+sudoku-data generate --profile benchmark --workers 12
+sudoku-data check --profile benchmark
+sha256sum --quiet -c experiments/repro-v1/source.sha256
+sha256sum --quiet -c experiments/time-strat/source.sha256
+sha256sum --quiet -c experiments/time-max/extension.sha256
+```
+
+数据已存在时跳过 generate。准备好的环境直接激活，避免重新同步时移除额外安装的 GPU 包。仓库的激活脚本兼容标准 .venv，云端运行时使用已有环境的同名激活脚本。
+
+## 训练及单次正式评测
+
+主实验只需要下列第一条命令。第二组是追加对照，按真实实验顺序复用独立版 Hard 的最终权重。请在独立输出目录或干净副本中复现，保留已有正式结果。独立版 Hard 的训练和开发集评估已完成时，不必再跑第二条。
+
+```bash
+bash experiments/time-strat/run.sh
+bash experiments/time-max/run.sh
+python experiments/time-max/entry.py eval --difficulty hard
+bash experiments/time-max/extend.sh
+```
+
+两套输出分别位于 `outputs/benchmark/time-strat` 和 `outputs/benchmark/time-max`。extend.sh 等待主实验完成后才开始补训 Medium 和 Easy。需要导出分层权重时，分别对三个难度运行 `python experiments/time-strat/export.py hard` 并替换难度参数。
+
+[自跑 FLM](../experiments/repro-v1/README.md)与[早期三维位置消融](../experiments/formal-v1/README.md)另有独立复现入口。[冻结协议](../experiments/time-strat/README.md)记录了计分口径。队列脚本用于有 GPU 的 Linux 环境。报告结果以每档 validation 下的 result.json 与 predictions.json 为准。
+
+## 仅复核成绩
+
+将 audit.zip 解压到项目根目录，保留 outputs 下的相对路径后，在有相同 benchmark 数据的仓库根目录执行。仅核对分数无需权重、CUDA 或重复生成答案。附件包含 15 组正式预测、配置、指标和摘要。模型权重、身份信息和支付记录不放入附件。
+
+```bash
+sha256sum --quiet -c outputs/submission.sha256
+uv run --locked --group probe python experiments/formal-v1/audit.py
+uv run --locked --group probe python experiments/time-strat/audit.py
+uv run --locked --group probe python experiments/time-strat/audit.py --uniform
+uv run --locked --group probe python experiments/time-max/paired.py
+uv run --locked --group probe python experiments/time-strat/report.py
+uv run --locked --group probe --with matplotlib python experiments/time-strat/curves.py
+```
+
+审计脚本逐题检查编号、模型输出与标准解，核对数据摘要、题数、步数和推理种子。开发集结果另存，不能代替正式分数。比较两版训练曲线时，预览在计算开发损失之后才抽初始噪声，两种抽样方式消耗的随机数不同。正式评测单独重设种子。
+
+## 阅读与导出报告
+
+用浏览器直接打开 `docs/report.html`，无需服务器。第 6 节可拖动置信度滑块，打印时保留三组固定示例。点击“打印 / PDF”可另存为 A4，建议启用背景图形并关闭浏览器页眉页脚。
+
+编辑正文时修改 `experiments/time-strat/layout.html`。完成上面的成绩复核后，从仓库根目录运行 `python experiments/time-strat/web.py`，将 README 中的正式表格、逐题样例和曲线嵌入独立 HTML。已安装 Node.js、Playwright 和 Chrome 时，执行 `node experiments/time-strat/print.cjs` 可检查移动端与打印分页并导出 `docs/sudoku-flm.pdf`。导出时使用系统中文字体，字体差异可能影响分页。

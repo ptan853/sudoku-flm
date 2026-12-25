@@ -1,0 +1,1802 @@
+{
+  "cells": 153000,
+  "entropy_increase_fraction": 0.06471687296892686,
+  "any_entropy_rise_01": 9548,
+  "steps": [
+    {
+      "step": 1,
+      "entropy": 0.2926045358181,
+      "pmax": 0.8754350543022156,
+      "correct": 130912,
+      "sure": 87484,
+      "sure_wrong": 690
+    },
+    {
+      "step": 2,
+      "entropy": 0.28994929790496826,
+      "pmax": 0.8768008351325989,
+      "correct": 130915,
+      "sure": 87941,
+      "sure_wrong": 752
+    },
+    {
+      "step": 3,
+      "entropy": 0.28629326820373535,
+      "pmax": 0.8787189722061157,
+      "correct": 131056,
+      "sure": 88504,
+      "sure_wrong": 814
+    },
+    {
+      "step": 4,
+      "entropy": 0.2810978293418884,
+      "pmax": 0.8813413977622986,
+      "correct": 131099,
+      "sure": 89466,
+      "sure_wrong": 918
+    },
+    {
+      "step": 5,
+      "entropy": 0.27477988600730896,
+      "pmax": 0.8845215439796448,
+      "correct": 131091,
+      "sure": 90664,
+      "sure_wrong": 1094
+    },
+    {
+      "step": 6,
+      "entropy": 0.2669771611690521,
+      "pmax": 0.8883682489395142,
+      "correct": 131112,
+      "sure": 92103,
+      "sure_wrong": 1295
+    },
+    {
+      "step": 7,
+      "entropy": 0.2583758234977722,
+      "pmax": 0.8925920128822327,
+      "correct": 131078,
+      "sure": 93648,
+      "sure_wrong": 1540
+    },
+    {
+      "step": 8,
+      "entropy": 0.24853956699371338,
+      "pmax": 0.8972377181053162,
+      "correct": 131011,
+      "sure": 95609,
+      "sure_wrong": 1848
+    },
+    {
+      "step": 9,
+      "entropy": 0.23883917927742004,
+      "pmax": 0.9017933011054993,
+      "correct": 130950,
+      "sure": 97595,
+      "sure_wrong": 2227
+    },
+    {
+      "step": 10,
+      "entropy": 0.22868268191814423,
+      "pmax": 0.906490683555603,
+      "correct": 130893,
+      "sure": 99648,
+      "sure_wrong": 2591
+    },
+    {
+      "step": 11,
+      "entropy": 0.218946173787117,
+      "pmax": 0.9109624028205872,
+      "correct": 130839,
+      "sure": 101643,
+      "sure_wrong": 2991
+    },
+    {
+      "step": 12,
+      "entropy": 0.2087487429380417,
+      "pmax": 0.9155081510543823,
+      "correct": 130835,
+      "sure": 103859,
+      "sure_wrong": 3463
+    },
+    {
+      "step": 13,
+      "entropy": 0.19903111457824707,
+      "pmax": 0.9198009371757507,
+      "correct": 130829,
+      "sure": 105955,
+      "sure_wrong": 3982
+    },
+    {
+      "step": 14,
+      "entropy": 0.18929390609264374,
+      "pmax": 0.9240590333938599,
+      "correct": 130874,
+      "sure": 108100,
+      "sure_wrong": 4468
+    },
+    {
+      "step": 15,
+      "entropy": 0.18032154440879822,
+      "pmax": 0.9278914332389832,
+      "correct": 130905,
+      "sure": 110068,
+      "sure_wrong": 4949
+    },
+    {
+      "step": 16,
+      "entropy": 0.17120084166526794,
+      "pmax": 0.93178790807724,
+      "correct": 130885,
+      "sure": 112093,
+      "sure_wrong": 5464
+    },
+    {
+      "step": 17,
+      "entropy": 0.1625167727470398,
+      "pmax": 0.9354180097579956,
+      "correct": 130934,
+      "sure": 114151,
+      "sure_wrong": 5997
+    },
+    {
+      "step": 18,
+      "entropy": 0.15409283339977264,
+      "pmax": 0.9389350414276123,
+      "correct": 130984,
+      "sure": 116064,
+      "sure_wrong": 6529
+    },
+    {
+      "step": 19,
+      "entropy": 0.14652347564697266,
+      "pmax": 0.9420635104179382,
+      "correct": 131055,
+      "sure": 117905,
+      "sure_wrong": 7077
+    },
+    {
+      "step": 20,
+      "entropy": 0.1389974057674408,
+      "pmax": 0.9451703429222107,
+      "correct": 131066,
+      "sure": 119687,
+      "sure_wrong": 7588
+    },
+    {
+      "step": 21,
+      "entropy": 0.13182330131530762,
+      "pmax": 0.9480488896369934,
+      "correct": 131098,
+      "sure": 121325,
+      "sure_wrong": 8077
+    },
+    {
+      "step": 22,
+      "entropy": 0.12509062886238098,
+      "pmax": 0.9507588744163513,
+      "correct": 131140,
+      "sure": 122911,
+      "sure_wrong": 8573
+    },
+    {
+      "step": 23,
+      "entropy": 0.11889129132032394,
+      "pmax": 0.9532163739204407,
+      "correct": 131170,
+      "sure": 124358,
+      "sure_wrong": 9009
+    },
+    {
+      "step": 24,
+      "entropy": 0.11249727755784988,
+      "pmax": 0.9557461142539978,
+      "correct": 131245,
+      "sure": 125849,
+      "sure_wrong": 9499
+    },
+    {
+      "step": 25,
+      "entropy": 0.10683204233646393,
+      "pmax": 0.9579820036888123,
+      "correct": 131301,
+      "sure": 127191,
+      "sure_wrong": 9915
+    },
+    {
+      "step": 26,
+      "entropy": 0.10161371529102325,
+      "pmax": 0.9600688219070435,
+      "correct": 131366,
+      "sure": 128388,
+      "sure_wrong": 10319
+    },
+    {
+      "step": 27,
+      "entropy": 0.0965983122587204,
+      "pmax": 0.9620445370674133,
+      "correct": 131425,
+      "sure": 129597,
+      "sure_wrong": 10721
+    },
+    {
+      "step": 28,
+      "entropy": 0.09175584465265274,
+      "pmax": 0.9639817476272583,
+      "correct": 131489,
+      "sure": 130720,
+      "sure_wrong": 11117
+    },
+    {
+      "step": 29,
+      "entropy": 0.08726105093955994,
+      "pmax": 0.9657618403434753,
+      "correct": 131552,
+      "sure": 131782,
+      "sure_wrong": 11460
+    },
+    {
+      "step": 30,
+      "entropy": 0.08309532701969147,
+      "pmax": 0.9674020409584045,
+      "correct": 131579,
+      "sure": 132786,
+      "sure_wrong": 11832
+    },
+    {
+      "step": 31,
+      "entropy": 0.07914741337299347,
+      "pmax": 0.9689700603485107,
+      "correct": 131642,
+      "sure": 133677,
+      "sure_wrong": 12101
+    },
+    {
+      "step": 32,
+      "entropy": 0.07544112950563431,
+      "pmax": 0.9704059362411499,
+      "correct": 131702,
+      "sure": 134529,
+      "sure_wrong": 12405
+    },
+    {
+      "step": 33,
+      "entropy": 0.07186602056026459,
+      "pmax": 0.9718325138092041,
+      "correct": 131707,
+      "sure": 135399,
+      "sure_wrong": 12710
+    },
+    {
+      "step": 34,
+      "entropy": 0.06873723119497299,
+      "pmax": 0.9730715751647949,
+      "correct": 131754,
+      "sure": 136094,
+      "sure_wrong": 12942
+    },
+    {
+      "step": 35,
+      "entropy": 0.06562701612710953,
+      "pmax": 0.9742627739906311,
+      "correct": 131789,
+      "sure": 136821,
+      "sure_wrong": 13202
+    },
+    {
+      "step": 36,
+      "entropy": 0.0626230537891388,
+      "pmax": 0.9754276871681213,
+      "correct": 131836,
+      "sure": 137562,
+      "sure_wrong": 13472
+    },
+    {
+      "step": 37,
+      "entropy": 0.059966158121824265,
+      "pmax": 0.9764654636383057,
+      "correct": 131889,
+      "sure": 138200,
+      "sure_wrong": 13701
+    },
+    {
+      "step": 38,
+      "entropy": 0.0574536994099617,
+      "pmax": 0.9774539470672607,
+      "correct": 131920,
+      "sure": 138798,
+      "sure_wrong": 13935
+    },
+    {
+      "step": 39,
+      "entropy": 0.05495614930987358,
+      "pmax": 0.9784373044967651,
+      "correct": 131955,
+      "sure": 139370,
+      "sure_wrong": 14138
+    },
+    {
+      "step": 40,
+      "entropy": 0.05280498042702675,
+      "pmax": 0.9792681932449341,
+      "correct": 132002,
+      "sure": 139890,
+      "sure_wrong": 14320
+    },
+    {
+      "step": 41,
+      "entropy": 0.050671812146902084,
+      "pmax": 0.9800876975059509,
+      "correct": 132071,
+      "sure": 140442,
+      "sure_wrong": 14548
+    },
+    {
+      "step": 42,
+      "entropy": 0.0486363023519516,
+      "pmax": 0.9809032678604126,
+      "correct": 132083,
+      "sure": 140928,
+      "sure_wrong": 14711
+    },
+    {
+      "step": 43,
+      "entropy": 0.04690857604146004,
+      "pmax": 0.9815704822540283,
+      "correct": 132134,
+      "sure": 141354,
+      "sure_wrong": 14876
+    },
+    {
+      "step": 44,
+      "entropy": 0.04517985135316849,
+      "pmax": 0.9822360277175903,
+      "correct": 132175,
+      "sure": 141727,
+      "sure_wrong": 15048
+    },
+    {
+      "step": 45,
+      "entropy": 0.043554339557886124,
+      "pmax": 0.9828543663024902,
+      "correct": 132213,
+      "sure": 142156,
+      "sure_wrong": 15188
+    },
+    {
+      "step": 46,
+      "entropy": 0.042055439203977585,
+      "pmax": 0.9834487438201904,
+      "correct": 132232,
+      "sure": 142510,
+      "sure_wrong": 15330
+    },
+    {
+      "step": 47,
+      "entropy": 0.040624167770147324,
+      "pmax": 0.9839895963668823,
+      "correct": 132259,
+      "sure": 142878,
+      "sure_wrong": 15466
+    },
+    {
+      "step": 48,
+      "entropy": 0.03936559706926346,
+      "pmax": 0.9844837784767151,
+      "correct": 132284,
+      "sure": 143177,
+      "sure_wrong": 15577
+    },
+    {
+      "step": 49,
+      "entropy": 0.038075003772974014,
+      "pmax": 0.9849722385406494,
+      "correct": 132320,
+      "sure": 143526,
+      "sure_wrong": 15691
+    },
+    {
+      "step": 50,
+      "entropy": 0.03691358491778374,
+      "pmax": 0.9854604601860046,
+      "correct": 132367,
+      "sure": 143792,
+      "sure_wrong": 15790
+    },
+    {
+      "step": 51,
+      "entropy": 0.03579597920179367,
+      "pmax": 0.9858793020248413,
+      "correct": 132383,
+      "sure": 144101,
+      "sure_wrong": 15910
+    },
+    {
+      "step": 52,
+      "entropy": 0.03476899117231369,
+      "pmax": 0.9862722754478455,
+      "correct": 132408,
+      "sure": 144332,
+      "sure_wrong": 16002
+    },
+    {
+      "step": 53,
+      "entropy": 0.03382910043001175,
+      "pmax": 0.9866254329681396,
+      "correct": 132456,
+      "sure": 144623,
+      "sure_wrong": 16117
+    },
+    {
+      "step": 54,
+      "entropy": 0.03294302895665169,
+      "pmax": 0.9869750738143921,
+      "correct": 132474,
+      "sure": 144794,
+      "sure_wrong": 16167
+    },
+    {
+      "step": 55,
+      "entropy": 0.03203911706805229,
+      "pmax": 0.9873065948486328,
+      "correct": 132512,
+      "sure": 145051,
+      "sure_wrong": 16268
+    },
+    {
+      "step": 56,
+      "entropy": 0.03127235546708107,
+      "pmax": 0.9875902533531189,
+      "correct": 132534,
+      "sure": 145232,
+      "sure_wrong": 16335
+    },
+    {
+      "step": 57,
+      "entropy": 0.030492577701807022,
+      "pmax": 0.9879047274589539,
+      "correct": 132541,
+      "sure": 145456,
+      "sure_wrong": 16407
+    },
+    {
+      "step": 58,
+      "entropy": 0.029796887189149857,
+      "pmax": 0.9881695508956909,
+      "correct": 132609,
+      "sure": 145637,
+      "sure_wrong": 16484
+    },
+    {
+      "step": 59,
+      "entropy": 0.02909095399081707,
+      "pmax": 0.9884349703788757,
+      "correct": 132599,
+      "sure": 145760,
+      "sure_wrong": 16518
+    },
+    {
+      "step": 60,
+      "entropy": 0.028409652411937714,
+      "pmax": 0.9887028336524963,
+      "correct": 132620,
+      "sure": 145935,
+      "sure_wrong": 16590
+    },
+    {
+      "step": 61,
+      "entropy": 0.02781246230006218,
+      "pmax": 0.9889535307884216,
+      "correct": 132647,
+      "sure": 146083,
+      "sure_wrong": 16639
+    },
+    {
+      "step": 62,
+      "entropy": 0.0271903146058321,
+      "pmax": 0.9891906380653381,
+      "correct": 132679,
+      "sure": 146246,
+      "sure_wrong": 16691
+    },
+    {
+      "step": 63,
+      "entropy": 0.026658449321985245,
+      "pmax": 0.989392876625061,
+      "correct": 132671,
+      "sure": 146382,
+      "sure_wrong": 16732
+    },
+    {
+      "step": 64,
+      "entropy": 0.02614917978644371,
+      "pmax": 0.9895944595336914,
+      "correct": 132713,
+      "sure": 146478,
+      "sure_wrong": 16785
+    },
+    {
+      "step": 65,
+      "entropy": 0.025685401633381844,
+      "pmax": 0.989771842956543,
+      "correct": 132719,
+      "sure": 146576,
+      "sure_wrong": 16789
+    },
+    {
+      "step": 66,
+      "entropy": 0.025197051465511322,
+      "pmax": 0.9899556040763855,
+      "correct": 132739,
+      "sure": 146693,
+      "sure_wrong": 16826
+    },
+    {
+      "step": 67,
+      "entropy": 0.024741489440202713,
+      "pmax": 0.9901233911514282,
+      "correct": 132764,
+      "sure": 146806,
+      "sure_wrong": 16872
+    },
+    {
+      "step": 68,
+      "entropy": 0.02437799796462059,
+      "pmax": 0.990254282951355,
+      "correct": 132771,
+      "sure": 146876,
+      "sure_wrong": 16884
+    },
+    {
+      "step": 69,
+      "entropy": 0.023979295045137405,
+      "pmax": 0.9903990030288696,
+      "correct": 132782,
+      "sure": 146980,
+      "sure_wrong": 16921
+    },
+    {
+      "step": 70,
+      "entropy": 0.023553164675831795,
+      "pmax": 0.9905686378479004,
+      "correct": 132792,
+      "sure": 147086,
+      "sure_wrong": 16952
+    },
+    {
+      "step": 71,
+      "entropy": 0.02317449264228344,
+      "pmax": 0.9907087683677673,
+      "correct": 132827,
+      "sure": 147196,
+      "sure_wrong": 17013
+    },
+    {
+      "step": 72,
+      "entropy": 0.02282377891242504,
+      "pmax": 0.9908450841903687,
+      "correct": 132845,
+      "sure": 147310,
+      "sure_wrong": 17048
+    },
+    {
+      "step": 73,
+      "entropy": 0.022474702447652817,
+      "pmax": 0.991004467010498,
+      "correct": 132856,
+      "sure": 147371,
+      "sure_wrong": 17039
+    },
+    {
+      "step": 74,
+      "entropy": 0.022139716893434525,
+      "pmax": 0.9911491274833679,
+      "correct": 132863,
+      "sure": 147424,
+      "sure_wrong": 17059
+    },
+    {
+      "step": 75,
+      "entropy": 0.021802719682455063,
+      "pmax": 0.9912800192832947,
+      "correct": 132866,
+      "sure": 147499,
+      "sure_wrong": 17100
+    },
+    {
+      "step": 76,
+      "entropy": 0.021495971828699112,
+      "pmax": 0.9914091229438782,
+      "correct": 132874,
+      "sure": 147566,
+      "sure_wrong": 17113
+    },
+    {
+      "step": 77,
+      "entropy": 0.02119920775294304,
+      "pmax": 0.9915046095848083,
+      "correct": 132856,
+      "sure": 147644,
+      "sure_wrong": 17144
+    },
+    {
+      "step": 78,
+      "entropy": 0.020874863490462303,
+      "pmax": 0.991635799407959,
+      "correct": 132898,
+      "sure": 147725,
+      "sure_wrong": 17173
+    },
+    {
+      "step": 79,
+      "entropy": 0.020603103563189507,
+      "pmax": 0.9917512536048889,
+      "correct": 132913,
+      "sure": 147804,
+      "sure_wrong": 17199
+    },
+    {
+      "step": 80,
+      "entropy": 0.020350586622953415,
+      "pmax": 0.9918490648269653,
+      "correct": 132928,
+      "sure": 147890,
+      "sure_wrong": 17218
+    },
+    {
+      "step": 81,
+      "entropy": 0.020067984238266945,
+      "pmax": 0.9919634461402893,
+      "correct": 132958,
+      "sure": 147950,
+      "sure_wrong": 17247
+    },
+    {
+      "step": 82,
+      "entropy": 0.019824936985969543,
+      "pmax": 0.9920612573623657,
+      "correct": 132952,
+      "sure": 148018,
+      "sure_wrong": 17268
+    },
+    {
+      "step": 83,
+      "entropy": 0.01958393305540085,
+      "pmax": 0.9921426773071289,
+      "correct": 132956,
+      "sure": 148072,
+      "sure_wrong": 17293
+    },
+    {
+      "step": 84,
+      "entropy": 0.019395867362618446,
+      "pmax": 0.9922237396240234,
+      "correct": 132964,
+      "sure": 148112,
+      "sure_wrong": 17300
+    },
+    {
+      "step": 85,
+      "entropy": 0.019142046570777893,
+      "pmax": 0.9923331141471863,
+      "correct": 132973,
+      "sure": 148205,
+      "sure_wrong": 17340
+    },
+    {
+      "step": 86,
+      "entropy": 0.018946897238492966,
+      "pmax": 0.992406964302063,
+      "correct": 132989,
+      "sure": 148252,
+      "sure_wrong": 17368
+    },
+    {
+      "step": 87,
+      "entropy": 0.018768636509776115,
+      "pmax": 0.9924683570861816,
+      "correct": 132958,
+      "sure": 148328,
+      "sure_wrong": 17406
+    },
+    {
+      "step": 88,
+      "entropy": 0.01858406886458397,
+      "pmax": 0.9925490021705627,
+      "correct": 132988,
+      "sure": 148356,
+      "sure_wrong": 17428
+    },
+    {
+      "step": 89,
+      "entropy": 0.01843676157295704,
+      "pmax": 0.9925824403762817,
+      "correct": 132990,
+      "sure": 148409,
+      "sure_wrong": 17438
+    },
+    {
+      "step": 90,
+      "entropy": 0.018244318664073944,
+      "pmax": 0.9926636815071106,
+      "correct": 132991,
+      "sure": 148442,
+      "sure_wrong": 17440
+    },
+    {
+      "step": 91,
+      "entropy": 0.01805613562464714,
+      "pmax": 0.9927284717559814,
+      "correct": 133007,
+      "sure": 148445,
+      "sure_wrong": 17442
+    },
+    {
+      "step": 92,
+      "entropy": 0.017915915697813034,
+      "pmax": 0.9927846193313599,
+      "correct": 132999,
+      "sure": 148471,
+      "sure_wrong": 17444
+    },
+    {
+      "step": 93,
+      "entropy": 0.017770331352949142,
+      "pmax": 0.9928436279296875,
+      "correct": 133001,
+      "sure": 148514,
+      "sure_wrong": 17478
+    },
+    {
+      "step": 94,
+      "entropy": 0.017618058249354362,
+      "pmax": 0.9929031133651733,
+      "correct": 133008,
+      "sure": 148567,
+      "sure_wrong": 17491
+    },
+    {
+      "step": 95,
+      "entropy": 0.01746748387813568,
+      "pmax": 0.992961585521698,
+      "correct": 133010,
+      "sure": 148616,
+      "sure_wrong": 17525
+    },
+    {
+      "step": 96,
+      "entropy": 0.0173112191259861,
+      "pmax": 0.9930284023284912,
+      "correct": 133016,
+      "sure": 148650,
+      "sure_wrong": 17540
+    },
+    {
+      "step": 97,
+      "entropy": 0.017166854813694954,
+      "pmax": 0.9930939674377441,
+      "correct": 133032,
+      "sure": 148687,
+      "sure_wrong": 17549
+    },
+    {
+      "step": 98,
+      "entropy": 0.0170437004417181,
+      "pmax": 0.993135392665863,
+      "correct": 133045,
+      "sure": 148727,
+      "sure_wrong": 17575
+    },
+    {
+      "step": 99,
+      "entropy": 0.016907745972275734,
+      "pmax": 0.9931809902191162,
+      "correct": 133042,
+      "sure": 148771,
+      "sure_wrong": 17606
+    },
+    {
+      "step": 100,
+      "entropy": 0.016765089705586433,
+      "pmax": 0.9932742118835449,
+      "correct": 133033,
+      "sure": 148777,
+      "sure_wrong": 17579
+    },
+    {
+      "step": 101,
+      "entropy": 0.01665988191962242,
+      "pmax": 0.9932971000671387,
+      "correct": 133020,
+      "sure": 148842,
+      "sure_wrong": 17610
+    },
+    {
+      "step": 102,
+      "entropy": 0.016553401947021484,
+      "pmax": 0.9933292269706726,
+      "correct": 133059,
+      "sure": 148850,
+      "sure_wrong": 17614
+    },
+    {
+      "step": 103,
+      "entropy": 0.01642666570842266,
+      "pmax": 0.9933914542198181,
+      "correct": 133058,
+      "sure": 148895,
+      "sure_wrong": 17633
+    },
+    {
+      "step": 104,
+      "entropy": 0.01627940684556961,
+      "pmax": 0.9934530258178711,
+      "correct": 133066,
+      "sure": 148907,
+      "sure_wrong": 17637
+    },
+    {
+      "step": 105,
+      "entropy": 0.01619599387049675,
+      "pmax": 0.993484377861023,
+      "correct": 133058,
+      "sure": 148923,
+      "sure_wrong": 17634
+    },
+    {
+      "step": 106,
+      "entropy": 0.01608244702219963,
+      "pmax": 0.9935408234596252,
+      "correct": 133064,
+      "sure": 148934,
+      "sure_wrong": 17642
+    },
+    {
+      "step": 107,
+      "entropy": 0.0160149484872818,
+      "pmax": 0.9935448169708252,
+      "correct": 133068,
+      "sure": 148961,
+      "sure_wrong": 17655
+    },
+    {
+      "step": 108,
+      "entropy": 0.0158927533775568,
+      "pmax": 0.9936046600341797,
+      "correct": 133072,
+      "sure": 149003,
+      "sure_wrong": 17670
+    },
+    {
+      "step": 109,
+      "entropy": 0.01576096937060356,
+      "pmax": 0.9936639070510864,
+      "correct": 133061,
+      "sure": 149044,
+      "sure_wrong": 17688
+    },
+    {
+      "step": 110,
+      "entropy": 0.01567862369120121,
+      "pmax": 0.9936995506286621,
+      "correct": 133072,
+      "sure": 149050,
+      "sure_wrong": 17699
+    },
+    {
+      "step": 111,
+      "entropy": 0.01558450423181057,
+      "pmax": 0.9937374591827393,
+      "correct": 133076,
+      "sure": 149090,
+      "sure_wrong": 17709
+    },
+    {
+      "step": 112,
+      "entropy": 0.015500616282224655,
+      "pmax": 0.9937668442726135,
+      "correct": 133086,
+      "sure": 149085,
+      "sure_wrong": 17706
+    },
+    {
+      "step": 113,
+      "entropy": 0.015359407290816307,
+      "pmax": 0.9938520193099976,
+      "correct": 133096,
+      "sure": 149112,
+      "sure_wrong": 17715
+    },
+    {
+      "step": 114,
+      "entropy": 0.015228072181344032,
+      "pmax": 0.99390709400177,
+      "correct": 133089,
+      "sure": 149138,
+      "sure_wrong": 17721
+    },
+    {
+      "step": 115,
+      "entropy": 0.015171309933066368,
+      "pmax": 0.9939334988594055,
+      "correct": 133077,
+      "sure": 149150,
+      "sure_wrong": 17722
+    },
+    {
+      "step": 116,
+      "entropy": 0.015095419250428677,
+      "pmax": 0.9939579367637634,
+      "correct": 133095,
+      "sure": 149179,
+      "sure_wrong": 17725
+    },
+    {
+      "step": 117,
+      "entropy": 0.015016483142971992,
+      "pmax": 0.9939956068992615,
+      "correct": 133085,
+      "sure": 149210,
+      "sure_wrong": 17744
+    },
+    {
+      "step": 118,
+      "entropy": 0.014935623854398727,
+      "pmax": 0.9940088987350464,
+      "correct": 133110,
+      "sure": 149234,
+      "sure_wrong": 17765
+    },
+    {
+      "step": 119,
+      "entropy": 0.014845825731754303,
+      "pmax": 0.9940525889396667,
+      "correct": 133105,
+      "sure": 149227,
+      "sure_wrong": 17766
+    },
+    {
+      "step": 120,
+      "entropy": 0.01478505413979292,
+      "pmax": 0.9940764904022217,
+      "correct": 133123,
+      "sure": 149229,
+      "sure_wrong": 17767
+    },
+    {
+      "step": 121,
+      "entropy": 0.014689785428345203,
+      "pmax": 0.994111955165863,
+      "correct": 133108,
+      "sure": 149253,
+      "sure_wrong": 17786
+    },
+    {
+      "step": 122,
+      "entropy": 0.014578969217836857,
+      "pmax": 0.9941520690917969,
+      "correct": 133117,
+      "sure": 149276,
+      "sure_wrong": 17794
+    },
+    {
+      "step": 123,
+      "entropy": 0.014519931748509407,
+      "pmax": 0.9941765666007996,
+      "correct": 133123,
+      "sure": 149308,
+      "sure_wrong": 17805
+    },
+    {
+      "step": 124,
+      "entropy": 0.014476388692855835,
+      "pmax": 0.9941785931587219,
+      "correct": 133120,
+      "sure": 149325,
+      "sure_wrong": 17804
+    },
+    {
+      "step": 125,
+      "entropy": 0.01436451356858015,
+      "pmax": 0.9942241907119751,
+      "correct": 133127,
+      "sure": 149368,
+      "sure_wrong": 17829
+    },
+    {
+      "step": 126,
+      "entropy": 0.014258032664656639,
+      "pmax": 0.9942774772644043,
+      "correct": 133122,
+      "sure": 149380,
+      "sure_wrong": 17816
+    },
+    {
+      "step": 127,
+      "entropy": 0.014207171276211739,
+      "pmax": 0.9943045377731323,
+      "correct": 133117,
+      "sure": 149405,
+      "sure_wrong": 17826
+    },
+    {
+      "step": 128,
+      "entropy": 0.01414424367249012,
+      "pmax": 0.9943231344223022,
+      "correct": 133112,
+      "sure": 149420,
+      "sure_wrong": 17829
+    },
+    {
+      "step": 129,
+      "entropy": 0.01402650959789753,
+      "pmax": 0.9943796992301941,
+      "correct": 133112,
+      "sure": 149419,
+      "sure_wrong": 17828
+    },
+    {
+      "step": 130,
+      "entropy": 0.013988964259624481,
+      "pmax": 0.9943914413452148,
+      "correct": 133119,
+      "sure": 149432,
+      "sure_wrong": 17824
+    },
+    {
+      "step": 131,
+      "entropy": 0.013911291025578976,
+      "pmax": 0.9944276213645935,
+      "correct": 133109,
+      "sure": 149459,
+      "sure_wrong": 17864
+    },
+    {
+      "step": 132,
+      "entropy": 0.013875839300453663,
+      "pmax": 0.9944326877593994,
+      "correct": 133110,
+      "sure": 149455,
+      "sure_wrong": 17855
+    },
+    {
+      "step": 133,
+      "entropy": 0.013795658946037292,
+      "pmax": 0.9944669008255005,
+      "correct": 133107,
+      "sure": 149483,
+      "sure_wrong": 17870
+    },
+    {
+      "step": 134,
+      "entropy": 0.013756902888417244,
+      "pmax": 0.994461715221405,
+      "correct": 133116,
+      "sure": 149517,
+      "sure_wrong": 17876
+    },
+    {
+      "step": 135,
+      "entropy": 0.013681207783520222,
+      "pmax": 0.9944777488708496,
+      "correct": 133121,
+      "sure": 149517,
+      "sure_wrong": 17880
+    },
+    {
+      "step": 136,
+      "entropy": 0.013656006194651127,
+      "pmax": 0.9944961071014404,
+      "correct": 133117,
+      "sure": 149544,
+      "sure_wrong": 17892
+    },
+    {
+      "step": 137,
+      "entropy": 0.013597678393125534,
+      "pmax": 0.9945221543312073,
+      "correct": 133105,
+      "sure": 149542,
+      "sure_wrong": 17910
+    },
+    {
+      "step": 138,
+      "entropy": 0.01355462521314621,
+      "pmax": 0.9945401549339294,
+      "correct": 133091,
+      "sure": 149564,
+      "sure_wrong": 17907
+    },
+    {
+      "step": 139,
+      "entropy": 0.013430613093078136,
+      "pmax": 0.9946016073226929,
+      "correct": 133098,
+      "sure": 149584,
+      "sure_wrong": 17934
+    },
+    {
+      "step": 140,
+      "entropy": 0.013411461375653744,
+      "pmax": 0.9946056008338928,
+      "correct": 133099,
+      "sure": 149583,
+      "sure_wrong": 17923
+    },
+    {
+      "step": 141,
+      "entropy": 0.013345073908567429,
+      "pmax": 0.9946274757385254,
+      "correct": 133087,
+      "sure": 149608,
+      "sure_wrong": 17941
+    },
+    {
+      "step": 142,
+      "entropy": 0.013274180702865124,
+      "pmax": 0.9946456551551819,
+      "correct": 133099,
+      "sure": 149629,
+      "sure_wrong": 17956
+    },
+    {
+      "step": 143,
+      "entropy": 0.013239708729088306,
+      "pmax": 0.9946353435516357,
+      "correct": 133092,
+      "sure": 149646,
+      "sure_wrong": 17974
+    },
+    {
+      "step": 144,
+      "entropy": 0.013201594352722168,
+      "pmax": 0.9946847558021545,
+      "correct": 133117,
+      "sure": 149630,
+      "sure_wrong": 17962
+    },
+    {
+      "step": 145,
+      "entropy": 0.013217533007264137,
+      "pmax": 0.9946670532226562,
+      "correct": 133107,
+      "sure": 149646,
+      "sure_wrong": 17975
+    },
+    {
+      "step": 146,
+      "entropy": 0.013169348239898682,
+      "pmax": 0.9946895241737366,
+      "correct": 133095,
+      "sure": 149658,
+      "sure_wrong": 17989
+    },
+    {
+      "step": 147,
+      "entropy": 0.01312246173620224,
+      "pmax": 0.9947182536125183,
+      "correct": 133098,
+      "sure": 149648,
+      "sure_wrong": 17970
+    },
+    {
+      "step": 148,
+      "entropy": 0.01307240966707468,
+      "pmax": 0.9947038292884827,
+      "correct": 133116,
+      "sure": 149640,
+      "sure_wrong": 17977
+    },
+    {
+      "step": 149,
+      "entropy": 0.013033314608037472,
+      "pmax": 0.9947202801704407,
+      "correct": 133114,
+      "sure": 149666,
+      "sure_wrong": 17997
+    },
+    {
+      "step": 150,
+      "entropy": 0.01300424337387085,
+      "pmax": 0.9947450160980225,
+      "correct": 133105,
+      "sure": 149667,
+      "sure_wrong": 17992
+    },
+    {
+      "step": 151,
+      "entropy": 0.01294501218944788,
+      "pmax": 0.9947797060012817,
+      "correct": 133093,
+      "sure": 149696,
+      "sure_wrong": 18016
+    },
+    {
+      "step": 152,
+      "entropy": 0.012943008914589882,
+      "pmax": 0.9947614669799805,
+      "correct": 133082,
+      "sure": 149701,
+      "sure_wrong": 18019
+    },
+    {
+      "step": 153,
+      "entropy": 0.012855698354542255,
+      "pmax": 0.9948155879974365,
+      "correct": 133079,
+      "sure": 149712,
+      "sure_wrong": 18017
+    },
+    {
+      "step": 154,
+      "entropy": 0.012786581180989742,
+      "pmax": 0.9948472380638123,
+      "correct": 133092,
+      "sure": 149708,
+      "sure_wrong": 18011
+    },
+    {
+      "step": 155,
+      "entropy": 0.012830236926674843,
+      "pmax": 0.9947858452796936,
+      "correct": 133096,
+      "sure": 149714,
+      "sure_wrong": 18030
+    },
+    {
+      "step": 156,
+      "entropy": 0.01282939501106739,
+      "pmax": 0.9947891235351562,
+      "correct": 133078,
+      "sure": 149734,
+      "sure_wrong": 18052
+    },
+    {
+      "step": 157,
+      "entropy": 0.012798406183719635,
+      "pmax": 0.9948166012763977,
+      "correct": 133075,
+      "sure": 149748,
+      "sure_wrong": 18060
+    },
+    {
+      "step": 158,
+      "entropy": 0.012714525684714317,
+      "pmax": 0.9948517084121704,
+      "correct": 133067,
+      "sure": 149744,
+      "sure_wrong": 18065
+    },
+    {
+      "step": 159,
+      "entropy": 0.012742281891405582,
+      "pmax": 0.9948151707649231,
+      "correct": 133073,
+      "sure": 149763,
+      "sure_wrong": 18076
+    },
+    {
+      "step": 160,
+      "entropy": 0.012653451412916183,
+      "pmax": 0.9948489665985107,
+      "correct": 133065,
+      "sure": 149758,
+      "sure_wrong": 18071
+    },
+    {
+      "step": 161,
+      "entropy": 0.01260047871619463,
+      "pmax": 0.9948780536651611,
+      "correct": 133077,
+      "sure": 149757,
+      "sure_wrong": 18085
+    },
+    {
+      "step": 162,
+      "entropy": 0.01265459880232811,
+      "pmax": 0.9948328137397766,
+      "correct": 133060,
+      "sure": 149773,
+      "sure_wrong": 18090
+    },
+    {
+      "step": 163,
+      "entropy": 0.012598944827914238,
+      "pmax": 0.9948490858078003,
+      "correct": 133051,
+      "sure": 149768,
+      "sure_wrong": 18092
+    },
+    {
+      "step": 164,
+      "entropy": 0.012578090652823448,
+      "pmax": 0.9948493838310242,
+      "correct": 133053,
+      "sure": 149785,
+      "sure_wrong": 18111
+    },
+    {
+      "step": 165,
+      "entropy": 0.01253032498061657,
+      "pmax": 0.994849681854248,
+      "correct": 133074,
+      "sure": 149831,
+      "sure_wrong": 18129
+    },
+    {
+      "step": 166,
+      "entropy": 0.012511380016803741,
+      "pmax": 0.9948654174804688,
+      "correct": 133081,
+      "sure": 149808,
+      "sure_wrong": 18112
+    },
+    {
+      "step": 167,
+      "entropy": 0.012473853304982185,
+      "pmax": 0.9948857426643372,
+      "correct": 133078,
+      "sure": 149824,
+      "sure_wrong": 18120
+    },
+    {
+      "step": 168,
+      "entropy": 0.012400376610457897,
+      "pmax": 0.994926393032074,
+      "correct": 133063,
+      "sure": 149836,
+      "sure_wrong": 18130
+    },
+    {
+      "step": 169,
+      "entropy": 0.012421339750289917,
+      "pmax": 0.9948960542678833,
+      "correct": 133062,
+      "sure": 149847,
+      "sure_wrong": 18127
+    },
+    {
+      "step": 170,
+      "entropy": 0.012408430688083172,
+      "pmax": 0.9948887825012207,
+      "correct": 133060,
+      "sure": 149855,
+      "sure_wrong": 18148
+    },
+    {
+      "step": 171,
+      "entropy": 0.012327815406024456,
+      "pmax": 0.9949194192886353,
+      "correct": 133039,
+      "sure": 149867,
+      "sure_wrong": 18151
+    },
+    {
+      "step": 172,
+      "entropy": 0.012333046644926071,
+      "pmax": 0.9949135184288025,
+      "correct": 133052,
+      "sure": 149872,
+      "sure_wrong": 18155
+    },
+    {
+      "step": 173,
+      "entropy": 0.012320859357714653,
+      "pmax": 0.9949151277542114,
+      "correct": 133060,
+      "sure": 149856,
+      "sure_wrong": 18158
+    },
+    {
+      "step": 174,
+      "entropy": 0.012271711602807045,
+      "pmax": 0.9949443340301514,
+      "correct": 133031,
+      "sure": 149891,
+      "sure_wrong": 18172
+    },
+    {
+      "step": 175,
+      "entropy": 0.012233227491378784,
+      "pmax": 0.994965672492981,
+      "correct": 133023,
+      "sure": 149886,
+      "sure_wrong": 18169
+    },
+    {
+      "step": 176,
+      "entropy": 0.012239170260727406,
+      "pmax": 0.9949336051940918,
+      "correct": 133028,
+      "sure": 149881,
+      "sure_wrong": 18158
+    },
+    {
+      "step": 177,
+      "entropy": 0.012215519323945045,
+      "pmax": 0.9949284195899963,
+      "correct": 133032,
+      "sure": 149893,
+      "sure_wrong": 18168
+    },
+    {
+      "step": 178,
+      "entropy": 0.012170103378593922,
+      "pmax": 0.9949500560760498,
+      "correct": 133021,
+      "sure": 149915,
+      "sure_wrong": 18199
+    },
+    {
+      "step": 179,
+      "entropy": 0.012177140451967716,
+      "pmax": 0.9949555993080139,
+      "correct": 133025,
+      "sure": 149900,
+      "sure_wrong": 18197
+    },
+    {
+      "step": 180,
+      "entropy": 0.012151611968874931,
+      "pmax": 0.994968831539154,
+      "correct": 132998,
+      "sure": 149935,
+      "sure_wrong": 18207
+    }
+  ],
+  "crossings": [
+    {
+      "threshold": 0.9,
+      "consecutive": 1,
+      "by": 10,
+      "selected": 112841,
+      "wrong": 5168,
+      "boards_with_wrong": 1561,
+      "changed": 3297,
+      "corrected": 1073,
+      "spoiled": 2114
+    },
+    {
+      "threshold": 0.9,
+      "consecutive": 1,
+      "by": 30,
+      "selected": 140539,
+      "wrong": 14443,
+      "boards_with_wrong": 1986,
+      "changed": 5040,
+      "corrected": 2094,
+      "spoiled": 2538
+    },
+    {
+      "threshold": 0.9,
+      "consecutive": 1,
+      "by": 60,
+      "selected": 150201,
+      "wrong": 18359,
+      "boards_with_wrong": 2003,
+      "changed": 5913,
+      "corrected": 2537,
+      "spoiled": 2744
+    },
+    {
+      "threshold": 0.9,
+      "consecutive": 1,
+      "by": 180,
+      "selected": 152864,
+      "wrong": 19727,
+      "boards_with_wrong": 2003,
+      "changed": 6165,
+      "corrected": 2637,
+      "spoiled": 2829
+    },
+    {
+      "threshold": 0.9,
+      "consecutive": 5,
+      "by": 10,
+      "selected": 102372,
+      "wrong": 2773,
+      "boards_with_wrong": 1150,
+      "changed": 2190,
+      "corrected": 605,
+      "spoiled": 1528
+    },
+    {
+      "threshold": 0.9,
+      "consecutive": 5,
+      "by": 30,
+      "selected": 136003,
+      "wrong": 12877,
+      "boards_with_wrong": 1871,
+      "changed": 3856,
+      "corrected": 1593,
+      "spoiled": 1943
+    },
+    {
+      "threshold": 0.9,
+      "consecutive": 5,
+      "by": 60,
+      "selected": 149099,
+      "wrong": 17982,
+      "boards_with_wrong": 1906,
+      "changed": 4889,
+      "corrected": 2125,
+      "spoiled": 2198
+    },
+    {
+      "threshold": 0.9,
+      "consecutive": 5,
+      "by": 180,
+      "selected": 152722,
+      "wrong": 19777,
+      "boards_with_wrong": 1906,
+      "changed": 5182,
+      "corrected": 2244,
+      "spoiled": 2300
+    },
+    {
+      "threshold": 0.95,
+      "consecutive": 1,
+      "by": 10,
+      "selected": 101723,
+      "wrong": 2787,
+      "boards_with_wrong": 1019,
+      "changed": 1771,
+      "corrected": 404,
+      "spoiled": 1334
+    },
+    {
+      "threshold": 0.95,
+      "consecutive": 1,
+      "by": 30,
+      "selected": 134755,
+      "wrong": 12168,
+      "boards_with_wrong": 1734,
+      "changed": 3099,
+      "corrected": 1176,
+      "spoiled": 1680
+    },
+    {
+      "threshold": 0.95,
+      "consecutive": 1,
+      "by": 60,
+      "selected": 148189,
+      "wrong": 17311,
+      "boards_with_wrong": 1776,
+      "changed": 3985,
+      "corrected": 1619,
+      "spoiled": 1903
+    },
+    {
+      "threshold": 0.95,
+      "consecutive": 1,
+      "by": 180,
+      "selected": 152637,
+      "wrong": 19510,
+      "boards_with_wrong": 1776,
+      "changed": 4282,
+      "corrected": 1730,
+      "spoiled": 2008
+    },
+    {
+      "threshold": 0.95,
+      "consecutive": 5,
+      "by": 10,
+      "selected": 92064,
+      "wrong": 1269,
+      "boards_with_wrong": 645,
+      "changed": 1206,
+      "corrected": 212,
+      "spoiled": 983
+    },
+    {
+      "threshold": 0.95,
+      "consecutive": 5,
+      "by": 30,
+      "selected": 129418,
+      "wrong": 10398,
+      "boards_with_wrong": 1618,
+      "changed": 2377,
+      "corrected": 867,
+      "spoiled": 1330
+    },
+    {
+      "threshold": 0.95,
+      "consecutive": 5,
+      "by": 60,
+      "selected": 146766,
+      "wrong": 16767,
+      "boards_with_wrong": 1702,
+      "changed": 3331,
+      "corrected": 1367,
+      "spoiled": 1563
+    },
+    {
+      "threshold": 0.95,
+      "consecutive": 5,
+      "by": 180,
+      "selected": 152359,
+      "wrong": 19441,
+      "boards_with_wrong": 1702,
+      "changed": 3652,
+      "corrected": 1494,
+      "spoiled": 1669
+    },
+    {
+      "threshold": 0.99,
+      "consecutive": 1,
+      "by": 10,
+      "selected": 83265,
+      "wrong": 736,
+      "boards_with_wrong": 327,
+      "changed": 603,
+      "corrected": 41,
+      "spoiled": 557
+    },
+    {
+      "threshold": 0.99,
+      "consecutive": 1,
+      "by": 30,
+      "selected": 122362,
+      "wrong": 8107,
+      "boards_with_wrong": 1338,
+      "changed": 1190,
+      "corrected": 321,
+      "spoiled": 786
+    },
+    {
+      "threshold": 0.99,
+      "consecutive": 1,
+      "by": 60,
+      "selected": 143167,
+      "wrong": 14952,
+      "boards_with_wrong": 1515,
+      "changed": 1898,
+      "corrected": 686,
+      "spoiled": 975
+    },
+    {
+      "threshold": 0.99,
+      "consecutive": 1,
+      "by": 180,
+      "selected": 151565,
+      "wrong": 18846,
+      "boards_with_wrong": 1520,
+      "changed": 2168,
+      "corrected": 785,
+      "spoiled": 1060
+    },
+    {
+      "threshold": 0.99,
+      "consecutive": 5,
+      "by": 10,
+      "selected": 75410,
+      "wrong": 235,
+      "boards_with_wrong": 133,
+      "changed": 457,
+      "corrected": 19,
+      "spoiled": 437
+    },
+    {
+      "threshold": 0.99,
+      "consecutive": 5,
+      "by": 30,
+      "selected": 115325,
+      "wrong": 6321,
+      "boards_with_wrong": 1203,
+      "changed": 898,
+      "corrected": 209,
+      "spoiled": 636
+    },
+    {
+      "threshold": 0.99,
+      "consecutive": 5,
+      "by": 60,
+      "selected": 141453,
+      "wrong": 14290,
+      "boards_with_wrong": 1492,
+      "changed": 1616,
+      "corrected": 583,
+      "spoiled": 840
+    },
+    {
+      "threshold": 0.99,
+      "consecutive": 5,
+      "by": 180,
+      "selected": 151017,
+      "wrong": 18537,
+      "boards_with_wrong": 1498,
+      "changed": 1905,
+      "corrected": 683,
+      "spoiled": 934
+    },
+    {
+      "threshold": 0.999,
+      "consecutive": 1,
+      "by": 10,
+      "selected": 63548,
+      "wrong": 104,
+      "boards_with_wrong": 53,
+      "changed": 223,
+      "corrected": 0,
+      "spoiled": 223
+    },
+    {
+      "threshold": 0.999,
+      "consecutive": 1,
+      "by": 30,
+      "selected": 103776,
+      "wrong": 4060,
+      "boards_with_wrong": 890,
+      "changed": 375,
+      "corrected": 45,
+      "spoiled": 311
+    },
+    {
+      "threshold": 0.999,
+      "consecutive": 1,
+      "by": 60,
+      "selected": 135454,
+      "wrong": 11776,
+      "boards_with_wrong": 1368,
+      "changed": 705,
+      "corrected": 198,
+      "spoiled": 423
+    },
+    {
+      "threshold": 0.999,
+      "consecutive": 1,
+      "by": 180,
+      "selected": 149200,
+      "wrong": 17506,
+      "boards_with_wrong": 1417,
+      "changed": 874,
+      "corrected": 274,
+      "spoiled": 469
+    },
+    {
+      "threshold": 0.999,
+      "consecutive": 5,
+      "by": 10,
+      "selected": 57474,
+      "wrong": 15,
+      "boards_with_wrong": 11,
+      "changed": 175,
+      "corrected": 0,
+      "spoiled": 175
+    },
+    {
+      "threshold": 0.999,
+      "consecutive": 5,
+      "by": 30,
+      "selected": 94873,
+      "wrong": 2682,
+      "boards_with_wrong": 695,
+      "changed": 268,
+      "corrected": 21,
+      "spoiled": 238
+    },
+    {
+      "threshold": 0.999,
+      "consecutive": 5,
+      "by": 60,
+      "selected": 132959,
+      "wrong": 10944,
+      "boards_with_wrong": 1340,
+      "changed": 564,
+      "corrected": 152,
+      "spoiled": 348
+    },
+    {
+      "threshold": 0.999,
+      "consecutive": 5,
+      "by": 180,
+      "selected": 148413,
+      "wrong": 17060,
+      "boards_with_wrong": 1402,
+      "changed": 744,
+      "corrected": 227,
+      "spoiled": 400
+    }
+  ],
+  "seconds": 136.0666453302838
+}

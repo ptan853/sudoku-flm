@@ -1,0 +1,10 @@
+difficulty,model,reference,gained,lost,delta_pp,low,high
+easy,R,FLM,56,11,2.25,1.45,3.05
+easy,K,FLM,65,8,2.85,2.05,3.7
+easy,K,R,23,11,0.6,0.05,1.2
+medium,R,FLM,196,40,7.8,6.35,9.3
+medium,K,FLM,209,25,9.2,7.75,10.7
+medium,K,R,66,38,1.4,0.4,2.4
+hard,R,FLM,211,134,3.85,2.05,5.65
+hard,K,FLM,283,108,8.75,6.9,10.65
+hard,K,R,177,79,4.9,3.35,6.45

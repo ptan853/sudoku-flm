@@ -141,16 +141,37 @@ def save(name, rows):
 
 
 if __name__ == "__main__":
-    results, paired = [], []
+    results, paired, copies = [], [], []
     for d in sys.argv[1:] or ("easy", "medium", "hard"):
         hits = {}
         for tag in names:
             hits[tag], record = audit(tag, d)
             results.append(record)
             print(d, tag, record["correct"], record["accuracy"])
+        r = read(raw / names["R"] / d / "validation/predictions.json")
+        changed, rescued, gained_clean = 0, 0, 0
+        with (Path("data/benchmark") / d / "validation.jsonl").open() as source:
+            for i, (record, line) in enumerate(zip(r, source, strict=True)):
+                ids = json.loads(line)["input_ids"]
+                original = record["prediction"]
+                patched = [q or x for q, x in zip(ids[1:90], original, strict=True)]
+                changed += patched != original
+                rescued += int(not hits["R"][i] and patched == ids[91:])
+                gained_clean += int(
+                    hits["K"][i] and not hits["R"][i] and patched == original
+                )
+        copies.append(
+            dict(
+                difficulty=d,
+                changed=changed,
+                rescued=rescued,
+                gains_with_intact_givens=gained_clean,
+            )
+        )
         for a, b in (("R", "FLM"), ("K", "FLM"), ("K", "R")):
             paired.append(compare(d, a, b, hits))
             print(paired[-1])
     if len(sys.argv) == 1:
         save("results.csv", results)
         save("paired.csv", paired)
+        save("copy.csv", copies)

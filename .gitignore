@@ -16,3 +16,4 @@ outputs/
 .ruff_cache/
 *.egg-info/
 expenses/
+docs/interview.md
