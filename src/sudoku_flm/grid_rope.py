@@ -15,14 +15,16 @@ def coordinates():
 class GridRotary(nn.Module):
     """Interleave axes across frequencies; rotate channel pairs (j, j+32)."""
 
-    def __init__(self, head_dim=64):
+    def __init__(self, head_dim=64, *, axes=3):
         super().__init__()
         if head_dim != 64:
             raise ValueError("This layout assumes a 64-dimensional head")
+        if axes not in (2, 3):
+            raise ValueError("Use two shared axes or three axes with plane")
         j = torch.arange(32)
         inv_freq = 1.0 / (10000.0 ** (j.float() / 32))
         # Keep the baseline frequency table, change only the position per pair.
-        angles = coordinates()[:, j % 3].float() * inv_freq
+        angles = coordinates()[:, j % axes].float() * inv_freq
         # Q and K share the rotation. V is unchanged, as in upstream Rotary.
         angles = angles.repeat(1, 2)
         packed = torch.stack([angles, angles, torch.zeros_like(angles)], 1)[

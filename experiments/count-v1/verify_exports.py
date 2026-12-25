@@ -1,5 +1,6 @@
 """Verify local EMA exports and record measured compute for the Hard ablation."""
 
+import argparse
 import csv
 import hashlib
 import json
@@ -32,11 +33,15 @@ def verify(tag):
         with path.open("rb") as f:
             assert hashlib.file_digest(f, "sha256").hexdigest() == expected[path.name]
     name = "rope-v1" if tag == "R" else f"count-v1-{tag}-{record['weight']}"
+    if tag == "S":
+        name = "rope-shared"
+    if tag == "K":
+        name = "rope-blank"
     cfg = OmegaConf.load(Path("outputs/benchmark") / name / "hard/config.yaml")
     cls, _, _ = load_cpu()
     model = cls(cfg, 12)
-    if tag == "R":
-        model.rotary_emb = GridRotary()
+    if tag in "RSK":
+        model.rotary_emb = GridRotary(axes=2 if tag == "S" else 3)
     with safe_open(weights, framework="pt", device="cpu") as file:
         assert file.metadata()["source_sha256"] == record["checkpoint"]
         assert file.metadata()["mode"] == tag
@@ -46,6 +51,9 @@ def verify(tag):
             if k.startswith("backbone.")
         }
         assert all(torch.isfinite(v).all() for v in state.values())
+        for k, value in model.state_dict().items():
+            if k.startswith("rotary_emb.grid_"):
+                torch.testing.assert_close(state[k], value)
         model.load_state_dict(state, strict=True)
     total = train["system/gpu_hours"] + record["eval_seconds"] / 3600
     return dict(
@@ -60,7 +68,13 @@ def verify(tag):
 
 
 if __name__ == "__main__":
-    rows = [verify(tag) for tag in "ABPMR"]
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--shared", action="store_true")
+    shared = parser.parse_args().shared
+    tags = "SK" if (out / "K.json").exists() else "S"
+    rows = [verify(tag) for tag in (tags if shared else "ABPMR")]
+    if shared:
+        here = here.parent / "rope-v1"
     with (here / "compute.csv").open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()

@@ -25,16 +25,16 @@ def sha(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def archive(mode):
+def archive(mode, *, run_name=None, model_type=None):
     result = json.loads((out / f"{mode}.json").read_text())
     name = "rope-v1" if mode == "R" else f"count-v1-{mode}-{result['weight']}"
-    base = Path("outputs/benchmark") / name / "hard"
+    base = Path("outputs/benchmark") / (run_name or name) / "hard"
     checkpoint = base / "checkpoints/last.ckpt"
     assert sha(checkpoint) == result["checkpoint"]
     state = torch.load(checkpoint, map_location="cpu", weights_only=False, mmap=True)
     assert state["global_step"] == state["ema"]["num_updates"] == 20000
     cls = GridFLM if mode == "R" else SudokuFLM
-    model = cls(OmegaConf.load(base / "config.yaml"), None)
+    model = (model_type or cls)(OmegaConf.load(base / "config.yaml"), None)
     torch.nn.Module.load_state_dict(model, state["state_dict"], strict=True)
     model.ema.load_state_dict(state["ema"])
     model._eval_mode()
@@ -55,8 +55,7 @@ def archive(mode):
         for file in [
             out / f"{mode}.json",
             out / f"{mode}.log",
-            out / "cuda.csv",
-            out / "weight.txt",
+            *([out / "cuda.csv", out / "weight.txt"] if mode in "ABPM" else []),
             *(out / f"{mode}-{i}.npz" for i in [1, 2, 3]),
             *(
                 base / x

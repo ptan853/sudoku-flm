@@ -138,7 +138,9 @@ python -m sudoku_flm.train --profile benchmark --difficulty easy --run baseline 
 
 ## 5. 改进方法
 
-待确定。实验前写明原算法的局限、改动规则及预期效果，明确哪些结果能支持或挑战假设。
+当前候选方法为三维交替 RoPE 与仅对空格加噪。题面和答案中同一格共享行列坐标，第三轴体现题面或答案身份。答案区的已知数字和分隔符全程固定，只在原空格上加噪、训练和更新。假设空间对齐与已知条件能减少空格之间的冲突。整盘评测仍覆盖完整 89 个位置。
+
+Hard 开发集三种推理种子平均准确率为一维基线 50.87%、二维共享 51.57%、三维交替 55.63%、三维加空格掩码 58.53%。这些结果只用于比较方案。详见[实现和消融](experiments/rope-v1/README.md)、[失败案例与采样轨迹](experiments/error-v1/README.md)及[辅助损失尝试](experiments/count-v1/README.md)。
 
 ## 6. 实验安排
 

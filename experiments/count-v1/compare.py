@@ -1,5 +1,6 @@
 """Compare paired Hard dev trajectories. No model or GPU required."""
 
+import argparse
 import csv
 import json
 from pathlib import Path
@@ -76,6 +77,11 @@ def evaluate(tag, data):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--shared", action="store_true")
+    shared = parser.parse_args().shared
+    tags = ("RSK" if (root / "K.json").exists() else "RS") if shared else "ABPMR"
+    dest = here.parent / "rope-v1" if shared else here
     data = np.array(
         [
             json.loads(s)["input_ids"]
@@ -85,7 +91,7 @@ def main():
     table = []
     ref, stats = evaluate("base", data)
     table.append({**stats, **paired(ref, ref)})
-    for tag in ("A", "B", "P", "M", "R"):
+    for tag in tags:
         ok, stats = evaluate(tag, data)
         contrast = paired(ok, ref)
         summary = json.loads((root / f"{tag}.json").read_text())
@@ -96,7 +102,7 @@ def main():
         assert (
             summary["mode"] == tag
             and len(summary["scores"]) == 3
-            and summary["weight"] == ("0" if tag == "R" else "0.322407")
+            and summary["weight"] == ("0" if tag in "RSK" else "0.322407")
         )
         for i, score in enumerate(summary["scores"]):
             assert (
@@ -109,15 +115,15 @@ def main():
                 and score["lost"] == ((~ok[i]) & ref[i]).sum()
             )
         table.append({**stats, **contrast})
-        if tag == "A":
-            a = ok
+        if tag == tags[0]:
+            first = ok
         else:
-            print(tag, "vs A", paired(ok, a))
-    with (here / "dev_scores.csv").open("w", newline="") as f:
+            print(tag, "vs", tags[0], paired(ok, first))
+    with (dest / "dev_scores.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(table[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(table)
-    print((here / "dev_scores.csv").read_text())
+    print((dest / "dev_scores.csv").read_text())
 
 
 if __name__ == "__main__":

@@ -50,3 +50,16 @@ def test_noninterleaved_relative_attention():
     torch.testing.assert_close(score(1, 12), score(36, 47), atol=3e-6, rtol=1e-5)
     torch.testing.assert_close(score(1, 91), score(89, 179), atol=3e-6, rtol=1e-5)
     assert not torch.isclose(score(1, 1), score(1, 91))
+
+
+def test_shared_grid():
+    grid = GridRotary(axes=2)
+    c, s = grid(torch.empty(1, 180, 512))
+    for table in (c, s):
+        assert torch.equal(table[:, :90], table[:, 90:])
+    assert s[:, :, 2].eq(0).all() and c[:, :, 2].eq(1).all()
+    for j in range(32):
+        angle = coordinates()[:, j % 2].float() * 10000 ** (-j / 32)
+        torch.testing.assert_close(s[0, :, 0, 0, j], angle.sin(), atol=1e-6, rtol=1e-5)
+    with pytest.raises(ValueError):
+        GridRotary(axes=1)
