@@ -1,0 +1,3 @@
+run,total,given_wrong,blank_wrong,both,correct,given_only,blank_only,digits_ok,separator_errors,given_wrong_pct,blank_wrong_pct,both_pct,correct_pct,given_only_pct,blank_only_pct,digits_ok_pct,separator_errors_pct,given_cells,wrong_given_cells,wrong_given_cells_pct,blank_cells,wrong_blank_cells,wrong_blank_cells_pct,checkpoint,seconds,unique_correct
+time-strat,2000,0,413,0,1587,0,413,1587,0,0.0,20.65,0.0,79.35,0.0,20.65,79.35,0.0,60000,0,0.0,102000,6804,6.67059,0f1847d25f35f0873b6c1e66f52b6c9cd92ff5883873d66877796c32f580ca59,71.45492955949157,153
+time-max,2000,0,378,0,1622,0,378,1622,0,0.0,18.9,0.0,81.1,0.0,18.9,81.1,0.0,60000,0,0.0,102000,6298,6.17451,902afa9ed61737f49f155639c53ceea7ef08fe41df83c9909976e0f33abf040b,150.48003321606666,188
