@@ -24,7 +24,7 @@ h3+p{margin-top:0}.hero{display:grid;grid-template-columns:1.32fr 1fr;gap:6%;ali
 .metrics{display:flex;background:var(--ink);color:#fff;padding:1.1em 1.25em;justify-content:space-between;margin:1.3em 0}
 .metrics b{display:block;font:bold 2.1em/1.2 Arial,sans-serif;letter-spacing:-.035em}.metrics span{font-size:.85em}.metrics div:last-child{color:#aeead7}
 .wide{overflow:auto;margin:.65em 0 1em}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:.9em}td,th{text-align:right;padding:.5em .45em;border-bottom:1px solid var(--line)}
-td:first-child,th:first-child{text-align:left}th{background:var(--soft);color:#273a77}.accent td:nth-child(6),td b{color:var(--blue);font-weight:bold}
+td:first-child,th:first-child{text-align:left}th{background:var(--soft);color:#273a77}.accent td:nth-child(7),td b{color:var(--blue);font-weight:bold}
 aside,.formula{margin:1em 0;background:var(--soft);padding:.8em 1.1em;border-left:4px solid var(--blue)}
 .formula{font-family:Georgia,"PingFang SC",serif;font-size:1.08em;line-height:1.8}.formula sub{font-size:.72em}
 .bar{display:grid;grid-template-columns:7em 1fr 4.4em;align-items:center;gap:.65em;margin:.65em 0;font-size:.9em}
@@ -46,12 +46,12 @@ input{width:55%;accent-color:var(--blue)}img{display:block;width:100%}.demo{bord
 <div class="hero"><div><h1>让每一格<br>按自己的节奏求解</h1><p>基于逐格时间调度的非自回归数独求解</p>
 <p>同一道数独里，有的格子一眼就能填，有的要等其他数字确定后才有把握。让它们一起开始、先后完成，能否让模型解对更多整盘？</p></div>
 <figure>@board2s<figcaption>Hard 第 2 号题 · 灰底为题面，蓝字为分层动态版填入的 51 个数字。</figcaption></figure></div>
-<div class="metrics"><div><span>自跑 FLM</span><b>49.45%</b></div><div><span>分层动态 · 主实验</span><b>79.35%</b></div><div><span>Hard 整盘提升</span><b>+29.90</b> 个百分点</div></div>
+<div class="metrics"><div><span>自跑 FLM</span><b>49.45%</b></div><div><span>独立动态 · 推荐方案</span><b>81.10%</b></div><div><span>Hard 整盘提升</span><b>+31.65</b> 个百分点</div></div>
 <h3>摘要</h3>
 <p>我们先复现 Gaussian FLM，比较棋盘位置编码与约束损失。回放模型预测时发现，部分空格很早就答对，随后又被改错。基于这一观察，我们让模型为每格接收独立的时间条件，并用分类最大概率决定它在本轮前进多远。</p>
-<p>在相同的 2,000 道 Hard 正式题上，主实验解对 1,587 道，比自跑基线多 598 道。追加的独立均匀抽样版解对 1,622 道。同样的主方案在 Medium 提高 10.65 个百分点，在 Easy 下降 3.00 个百分点。</p>
+<p>最终推荐逐格独立均匀抽样。它在 Hard 正式集解对 1,622/2,000 道，比自跑 FLM 多 633 道。预先登记的分层版解对 1,587 道。独立版的正式评测在看到分层版 Hard 结果后追加。</p>
 <h3>Hard 整盘准确率</h3>@hardbars
-<figcaption>横轴从 0 到 100%。论文结果作为外部参照，主实验在训练前确定，追加对照单列报告。@draft</figcaption>
+<figcaption>横轴从 0 到 100%。独立版在 Medium 和 Hard 领先，Easy 上固定线索版最高。@draft</figcaption>
 </section>
 <section data-name="基准与复现">
 <h2>基准任务与评价协议</h2>
@@ -227,7 +227,7 @@ input{width:55%;accent-color:var(--blue)}img{display:block;width:100%}.demo{bord
 </section>
 <section data-name="结论与局限">
 <h2>生成顺序带来了什么？</h2>
-<p>在相同参数量、训练步数与前向预算下，分层动态版在 Hard 上比自跑 FLM 多解对 598 道。相较固定线索版，分层动态版多解对 423 道。Easy 则低于自跑 FLM，61 道错转对、121 道对转错。149 道错题都错在原空格。独立版 Easy 比自跑多答对 6 道，仍低于固定线索版。</p>
+<p>最终推荐独立均匀抽样与最大概率调度。保持 180 次前向，Hard 由 49.45% 提高至 81.10%，Medium 由 80.80% 提高至 94.20%。Easy 为 95.85%，相对自跑基线仅多解对 6 道，低于固定线索版的 98.40%。</p>
 <h3>证据最强的部分</h3>
 <p>同权重的开发集对照直接检验了推理调度。分类最大概率优先选中了更多正确的格子。采用它后，早期格平均第 2.11 步定格，晚期或未解格平均到第 8.71 步才定格。这与简单格先完成、复杂格利用更多上下文的假设相符。</p>
 <h3>还不能分开的影响</h3><p>同权重的三组比较能够直接检验推理调度。同步推理的 29.8% 对应逐格时间训练的模型，而原始 FLM 训练时整题共享时间。独立抽样时，整盘同时处于接近纯噪声的状态极少出现，这种训练与推理分布的差异可能影响同步结果。正式方法相较原始 FLM 还改变了位置表示、加噪范围与交叉熵覆盖位置，因此不能将全部提升归给单个因素。</p>

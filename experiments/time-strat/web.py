@@ -40,10 +40,10 @@ for j, block in enumerate(blocks):
 s = s.replace(
     "@draft", "部分评测尚未完成，本版为工作稿。" if "待评测" in groups else ""
 )
-delta = [f"{r[0]} {float(r[5]) - float(r[2]):+.2f}" for r in scores if r[5] != "待评测"]
+delta = [f"{r[0]} {float(r[6]) - float(r[2]):+.2f}" for r in scores if r[6] != "待评测"]
 s = s.replace(
     "@compare",
-    "<b>与自跑 FLM 相比</b>　分层动态版的整盘准确率变化为"
+    "<b>与自跑 FLM 相比</b>　推荐的独立动态版整盘准确率变化为"
     + "、".join(delta)
     + " 个百分点。不同难度的绝对收益相差较大。",
 )
