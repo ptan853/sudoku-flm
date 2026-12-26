@@ -54,7 +54,7 @@ uv run --locked --group probe --with matplotlib python experiments/time-strat/cu
 
 ## 阅读与导出报告
 
-用浏览器直接打开 `docs/report.html`，无需服务器。第 14 节展示定格步数的概率分布，第 15 节可拖动步数查看三档累计定格率。运行 `experiments/rho-dev/report.py` 从开发集轨迹生成 completion.csv，再运行 `experiments/time-strat/web.py` 制图。第 6 节可拖动置信度滑块，打印时保留三组固定示例。点击“打印 / PDF”可另存为 A4，建议启用背景图形并关闭浏览器页眉页脚。
+用浏览器直接打开 `docs/report.html`，无需服务器。第 5.4 节展示定格步数的概率分布，第 5.5 节可拖动步数查看三档累计定格率。运行 `experiments/rho-dev/report.py` 从开发集轨迹生成 completion.csv，再运行 `experiments/time-strat/web.py` 制图。第 3.1 节可拖动置信度滑块，打印时保留三组固定示例。点击“打印 / PDF”可另存为 A4，建议启用背景图形并关闭浏览器页眉页脚。
 
 编辑正文时修改 `experiments/time-strat/layout.html`。完成上面的成绩复核后，从仓库根目录运行 `python experiments/time-strat/web.py`，将 README 中的正式表格、逐题样例和曲线嵌入独立 HTML。已安装 Node.js、Playwright 和 Chrome 时，执行 `node experiments/time-strat/print.cjs` 可检查移动端与打印分页并导出 `docs/sudoku-flm.pdf`。导出时使用系统中文字体，字体差异可能影响分页。
 
@@ -68,7 +68,7 @@ uv run --locked --group probe --with matplotlib python experiments/time-strat/cu
 
 ## 定格顺序分析
 
-在完整开发数据和审计包已恢复后运行 `python experiments/time-strat/order.py`。该脚本重算同盘比较与三档错格统计，更新用于网页版的 order-example.json。运行 `python experiments/time-strat/web.py` 后，第 8 节可拖动滑块查看第 1 至 12 步，打印时展示第 3 步。
+在完整开发数据和审计包已恢复后运行 `python experiments/time-strat/order.py`。该脚本重算同盘比较与三档错格统计，更新用于网页版的 order-example.json。运行 `python experiments/time-strat/web.py` 后，第 3.3 节可拖动滑块查看第 1 至 12 步，打印时展示第 3 步。
 
 ## 交付文件
 

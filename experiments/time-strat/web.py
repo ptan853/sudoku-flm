@@ -185,19 +185,52 @@ s = (
     .replace("@finishRows", steps)
     .replace("@finishData", series)
 )
+chapters = [
+    "研究背景与实验设置",
+    "初步探索与问题分析",
+    "基于置信度的动态时间调度",
+    "主要实验结果",
+    "进一步分析与讨论",
+    "结论与展望",
+]
 menu = ""
+toc = []
+subsections = {
+    2: [("baseline", "1.2　FLM 基线复现")],
+    3: [("clues", "2.2　固定已知线索")],
+    16: [("outlook", "6.2　局限与后续验证"), ("references", "参考文献与复现材料")],
+}
+previous = 0
 for i, name in enumerate(names, 1):
     n = f"{i:02}"
-    menu += f'<option value="s{n}">{n}　{name}</option>'
+    chapter = 0 if i == 1 else int(name.split(".")[0])
+    if chapter != previous:
+        if previous:
+            menu += "</optgroup>"
+        heading = f"第 {chapter} 章　{chapters[chapter - 1]}"
+        menu += f'<optgroup label="{heading}">'
+        toc.append(
+            f'<a href="#s{n}"><b>{chapter}</b>{chapters[chapter - 1]}<small>p. {n}</small></a>'
+        )
+        previous = chapter
+    menu += f'<option value="s{n}">{name}</option>'
+    for anchor, subtitle in subsections.get(i, []):
+        menu += f'<option value="{anchor}">{subtitle}</option>'
+    if chapter:
+        number, title = name.split("　", 1)
+        s = s.replace("@title", f"<em>{number}</em>{title}", 1)
+    else:
+        heading = "研究摘要"
     s = s.replace(
         f'<section data-name="{name}">',
-        f'<section id="s{n}"><header><b>数独研究　/　FLM</b><span>{n}　{name}</span></header>',
+        f'<section id="s{n}"><header><a href="#s01">Sudoku FLM</a><span>{heading}</span></header>',
     )
     s = s.replace(
         "\n</section>",
         f"<footer><span>9 × 9 数独　/　非自回归生成</span><b>{n}　/　{len(names)}</b></footer></section>",
         1,
     )
-s = s.replace("@menu", menu)
+assert len(toc) == 6
+s = s.replace("@menu", menu + "</optgroup>").replace("@toc", "".join(toc))
 assert set(re.findall(r"@[a-zA-Z0-9]+", s)) == {"@media", "@page"}
 (root / "report.html").write_text(s)
