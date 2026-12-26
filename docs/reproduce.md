@@ -30,10 +30,9 @@ uv sync --locked --group probe
 uv run --locked --group probe pytest -q
 uv run --locked --group probe sudoku-data generate --profile smoke
 uv run --locked --group probe sudoku-data check --profile smoke
-uv run --locked --group probe python -m sudoku_flm.probe
 ```
 
-已有数据时跳过 generate。小样本每档 4 道训练、2 道开发、2 道评测。CPU 探针在 Hard 上执行一次更新和 180 次前向，写入 `outputs/probe.json`，不计入正式结果。完整训练前使用独立工作区，避免审计包的历史输出干扰训练。
+已有数据时跳过 generate。小样本每档 4 道训练、2 道开发、2 道评测。上面的 pytest 已包含 [CPU 端到端测试](../tests/test_cpu_pipeline.py)，用冻结清单核对上游源码，在 Hard 上执行一次更新和 180 次前向。只运行该项可用 `uv run --locked --group probe pytest -q tests/test_cpu_pipeline.py`。仅 Git 克隆版可额外运行 `uv run --locked --group probe python -m sudoku_flm.probe`，通过子模块提交号核对版本并写入 `outputs/probe.json`。完整训练前使用独立工作区，避免审计包的历史输出干扰训练。
 
 ## 准备训练环境
 
