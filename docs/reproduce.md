@@ -69,3 +69,9 @@ uv run --locked --group probe --with matplotlib python experiments/time-strat/cu
 ## 定格顺序分析
 
 在完整开发数据和审计包已恢复后运行 `python experiments/time-strat/order.py`。该脚本重算同盘比较与三档错格统计，更新用于网页版的 order-example.json。运行 `python experiments/time-strat/web.py` 后，第 8 节可拖动滑块查看第 1 至 12 步，打印时展示第 3 步。
+
+## 交付文件
+
+在 GitHub Release 下载 `sudoku-flm-task2.zip`，解压后从 `SUBMISSION.md` 开始阅读。此文件包含上游源码、报告和单独封装的 audit.zip。GitHub 自动生成的 Source code 压缩包不包含子模块和实验附件。在 Linux 下可执行 `sha256sum --quiet -c SHA256SUMS` 核对文件。
+
+维护者重新打包时，在含有原始评测输出的干净 Git 工作区依次执行 `python experiments/time-strat/bundle.py` 和 `python experiments/time-strat/release.py`。打包器只纳入受版本控制的项目文件、固定版本上游文件和指定的审计包。
