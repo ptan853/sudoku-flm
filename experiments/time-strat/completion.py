@@ -1,4 +1,4 @@
-"""Render the board-level empirical CDF from the archived dev histograms."""
+"""Render the board-level empirical PMF and CDF from the archived dev histograms."""
 
 import csv
 import json
@@ -86,4 +86,38 @@ def render():
     parts.append("</svg>")
     svg = "".join(parts)
     Path("docs/completion.svg").write_text(svg + "\n")
-    return svg, "".join(stats), json.dumps(series, ensure_ascii=False)
+    # Reuse the same text and line helpers for the grouped probability chart.
+    parts = [
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 956 574" role="img" aria-label="三档开发题整盘定格步数的概率分布" style="font:16px Arial,PingFang SC,sans-serif;background:white">'
+    ]
+    for i, name in enumerate(("Easy", "Medium", "Hard")):
+        color = COLORS[name]
+        y = 158 + i * 174
+        cdf = series[name]
+        freq = [b - a for a, b in zip(cdf, cdf[1:])]
+        bins = freq[:10] + [sum(freq[10:-1]), freq[-1]]
+        assert sum(bins) == 1000
+        text(2, y - 80, name, color=color, weight=700)
+        text(2, y - 53, f"峰值在第 {freq.index(max(freq)) + 1} 步", color=color)
+        parts.append(
+            f'<rect x="791" y="{y - 151}" width="164" height="160" rx="8" fill="#f1f4fa"/>'
+        )
+        for g in (0, 25, 50):
+            text(146, y - g * 2.6 + 5, f"{g}%", "end")
+            line(158, y - g * 2.6, 948, y - g * 2.6)
+        for j, count in enumerate(bins):
+            x = 186 + 62 * j if j < 10 else 834 + 80 * (j - 10)
+            h = count * 0.26
+            label = str(j + 1) if j < 10 else ("11–179" if j == 10 else "180")
+            parts.append(
+                f'<rect x="{x - 19}" y="{y - h}" width="38" height="{h}" rx="3" fill="{color}"><title>{name} · 第 {label} 步 · {count} 题</title></rect>'
+            )
+            if count:
+                text(x, y - h - 7, f"{count / 10:.1f}%", "middle", color, 600)
+            if i == 2:
+                text(x, y + 29, label, "middle")
+    text(550, 566, "最后一格定格的前向步数", "middle")
+    parts.append("</svg>")
+    pmf = "".join(parts)
+    Path("docs/probability.svg").write_text(pmf + "\n")
+    return svg, "".join(stats), json.dumps(series, ensure_ascii=False), pmf

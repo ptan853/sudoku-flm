@@ -39,16 +39,16 @@ input{width:55%;accent-color:var(--blue)}img{display:block;width:100%}.demo{bord
 @page{size:A4;margin:0}
 @media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:#fff;font-size:15.5px;line-height:1.62}main{max-width:none}section{margin:0;width:210mm;height:296.7mm;padding:13mm 16mm 16mm;position:relative;break-after:page}section:last-child{break-after:auto}footer{position:absolute;bottom:10mm;left:16mm;right:16mm;margin:0}nav,.demo{display:none}.wide{overflow:visible}a{text-decoration:none}h1{font-size:2.48em}td,th{padding:.4em .42em}h3{margin-top:.9em}p{margin:.58em 0}}
 #s13 tr:nth-child(4n+2) td{border-top:2px solid #8798bd}
-@media print{#s11,#s12,#s13{font-size:15px}#s13 td,#s13 th{padding:.27em .4em}#s15{line-height:1.62}#s14{font-size:15px;line-height:1.5}#s14 td,#s14 th{padding:.25em .4em}}
+@media print{#s11,#s12,#s13{font-size:15px}#s13 td,#s13 th{padding:.27em .4em}#s16{line-height:1.62}#s15{font-size:15px;line-height:1.5}#s15 td,#s15 th{padding:.25em .4em}}
 #s12 table{table-layout:fixed;min-width:345px}
 #s12 th:first-child{width:32%}
 #s12 th[scope=row]{background:transparent;font-weight:400}
 #s12 td,#s12 th{padding:.22em .5em}
 @media print{.finishGuide{display:none}#s12{line-height:1.5}#s12 h3{margin:.68em 0 .25em}#s12 .wide{margin:.25em 0}#s12 td,#s12 th{padding:.19em .48em}}
-#s14 svg{display:block;width:100%;height:auto}
+#s14 svg,#s15 svg{display:block;width:100%;height:auto}
 #finishCounts{display:flex;flex-wrap:wrap;gap:.4em 1.1em;font-weight:600}
-#s14 .demo{margin:.5em 0;padding:.5em .8em}
-@media screen and (max-width:680px){#s14 svg{min-width:628px}#s14 figure{overflow:auto}}
+#s15 .demo{margin:.5em 0;padding:.5em .8em}
+@media screen and (max-width:680px){#s14 svg,#s15 svg{min-width:680px}#s14 figure,#s15 figure{overflow:auto}}
 </style>
 <nav><b>Sudoku FLM</b><select aria-label="章节" onchange="location.hash=this.value">@menu</select><div><button onclick="zoomBy(-1)">字 −</button> <button onclick="zoomBy(1)">字 ＋</button> <button onclick="print()">打印 / PDF</button></div></nav>
 <main>
@@ -258,9 +258,19 @@ input{width:55%;accent-color:var(--blue)}img{display:block;width:100%}.demo{bord
 <p>Hard 取 0.0005 时，中期格多走 0.83 步，少错 168 格。晚期格多走 2.35 步，只少错 18 格。早期格反而多错 14 格。再降到 0.0001，晚期格平均第 20.89 步才定格，错格增至 2,016 个。</p>
 <aside>格子共享上下文。改变 ρ 同时改变整盘轨迹，无法单独断定某格因为多走几步而改对。延后定格的收益取决于题目与格子难度。</aside>
 </section>
+<section data-name="整盘定格步数分布">
+<h2>哪一步定格的题最多？</h2>
+<p>把一盘中最后一个数字确定的前向步数记为 T。下图按难度统计 T 的经验概率分布（PMF）。每题只计一次，包含最终答错的题。</p>
+<h3>各步定格的题目占比　<span class="tag">Dev · 每档 1,000 题 · ρ＝0.001</span></h3>
+<figure>@probabilityChart</figure>
+<figcaption>前 10 步逐步展示。右侧灰底区将第 11–179 步合并为一柱，最后一柱单列第 180 步。每档所有柱子的占比之和为 100%。</figcaption>
+<h3>难度越高，最常见的定格步越晚</h3>
+<p>Easy 有 469 题在第 2 步定格，Medium 有 425 题在第 3 步定格，Hard 的峰值出现在第 4 步，共 288 题。Hard 另有 102 题直到最后一步才定格，占比高于第 11–179 步合计的 6.9%。</p>
+<aside><b>如何读两张图？</b>　Hard 恰好在第 4 步定格的占 28.8%。加上前 3 步已定格的 18.9%，截至第 4 步就有 47.7% 的题定格。下一页展示各步的累计比例。</aside>
+</section>
 <section data-name="整盘定格与推理效率">
 <h2>到第 10 步，多少题已经定格？</h2>
-<p>从独立动态版的开发集轨迹中，取每盘 81 个数字里最后一个定格的步数。答错的题也计入。虚线表示原始 FLM 按固定预算返回结果的时刻。</p>
+<p>累计分布（CDF）表示截至某一步已整盘定格的题目比例。沿用上一页独立动态版的开发集轨迹。虚线表示原始 FLM 按固定预算返回结果的时刻。</p>
 <figure>@finishChart</figure>
 <div class="demo"><label for="finishStep">查看第 <b id="finishTick">10</b> 步的累计比例　</label><input type="range" min="1" max="180" value="10" id="finishStep"><output id="finishCounts" for="finishStep"></output></div>
 <h3>完成步数分布　<span class="tag">Dev · 每档 1,000 题 · ρ＝0.001</span></h3>
@@ -291,7 +301,7 @@ guide.setAttribute('class','finishGuide')
 guide.setAttribute('stroke','#182641')
 guide.setAttribute('stroke-dasharray','3 4')
 guide.setAttribute('stroke-width','1.5')
-document.querySelector('#s14 svg').append(guide)
+document.querySelector('#s15 svg').append(guide)
 function showFinish(){
  const t=Number(finishInput.value)
  guide.setAttribute('d','M'+(70+715*Math.log1p(t)/Math.log1p(180))+' 52V282')

@@ -177,10 +177,11 @@ for d in ("easy", "medium", "hard"):
         rows.append(f"<tr><td>{d.title()} · {label}</td>" + "".join(cells) + "</tr>")
 s = s.replace("@stepRows", "".join(rows))
 names = re.findall('<section data-name="(.*?)">', s)
-assert len(names) == 15
-svg, steps, series = render()
+assert len(names) == 16
+svg, steps, series, pmf = render()
 s = (
     s.replace("@finishChart", svg)
+    .replace("@probabilityChart", pmf)
     .replace("@finishRows", steps)
     .replace("@finishData", series)
 )
