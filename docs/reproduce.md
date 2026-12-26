@@ -56,3 +56,11 @@ uv run --locked --group probe --with matplotlib python experiments/time-strat/cu
 用浏览器直接打开 `docs/report.html`，无需服务器。第 6 节可拖动置信度滑块，打印时保留三组固定示例。点击“打印 / PDF”可另存为 A4，建议启用背景图形并关闭浏览器页眉页脚。
 
 编辑正文时修改 `experiments/time-strat/layout.html`。完成上面的成绩复核后，从仓库根目录运行 `python experiments/time-strat/web.py`，将 README 中的正式表格、逐题样例和曲线嵌入独立 HTML。已安装 Node.js、Playwright 和 Chrome 时，执行 `node experiments/time-strat/print.cjs` 可检查移动端与打印分页并导出 `docs/sudoku-flm.pdf`。导出时使用系统中文字体，字体差异可能影响分页。
+
+## 数据隔离核查
+
+按冻结清单核验三档的 9 个数据文件，共 153,000 条记录。逐条将 input_ids 的前 91 位作为题面键、剩余 89 位作为终盘键。对各文件的键集合两两求交集，训练、开发、正式三个划分之间均无完全相同的题面或终盘，跨难度也成立。检查未将数独的数字置换或行列对称变换归为同一道题。
+
+同一划分内，三档难度共用终盘，训练、开发和正式分别共用 48,000、1,000、2,000 个终盘。分档独立训练与计分，不能将三档汇总解释为 6,000 个独立测试终盘。
+
+[正式评测](../src/sudoku_flm/final_eval.py)只传入前 91 位，生成后取剩余位置比对。两种[动态调度](../src/sudoku_flm/token_time.py)都从高斯噪声开始预测 81 个答案数字，只把分隔符固定为已知格式。训练时使用带噪标注，推理步长只依赖模型输出、当前状态和预设时间表。开发集用于方法选择，独立均匀版的正式比较属于看到分层版 Hard 结果后追加的分析。
