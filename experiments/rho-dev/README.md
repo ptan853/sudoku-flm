@@ -15,3 +15,5 @@ python experiments/rho-dev/report.py
 ```
 
 结果位于 outputs/rho-dev，每组保存逐题预测、每格定格步和校验信息。重启时跳过同脚本同权重已完成的组。
+
+[逐格讨论](discussion.md)与[汇总表](summary.csv)由 report.py 写入本目录。原始逐题输出随 audit.zip 附带。

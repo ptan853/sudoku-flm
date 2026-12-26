@@ -34,6 +34,10 @@ for name in ("repro-v1", "rope-v1", "rope-blank", "time-strat", "time-max"):
 for run in ("time-max", "time-v1"):
     paths.extend(Path("outputs") / run / f for f in ("result.json", "dev.npz"))
 paths.append(Path("outputs/time-strat/hard-dev.npz"))
+if not draft:
+    for difficulty in ("easy", "medium", "hard"):
+        for level in (0, 10, 100, 500, 1000, 5000, 10000):
+            paths.append(Path("outputs/rho-dev") / f"{difficulty}-{level:05d}.npz")
 assert len(paths) == len(set(paths))
 dest = Path("outputs") / ("audit-draft.zip" if draft else "audit.zip")
 with zipfile.ZipFile(dest, "w", compression=zipfile.ZIP_DEFLATED) as z:

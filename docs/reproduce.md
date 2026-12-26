@@ -37,7 +37,7 @@ bash experiments/time-max/extend.sh
 
 ## 仅复核成绩
 
-将 audit.zip 解压到项目根目录，保留 outputs 下的相对路径后，在有相同 benchmark 数据的仓库根目录执行。仅核对分数无需权重、CUDA 或重复生成答案。附件包含 15 组正式预测、配置、指标和摘要。模型权重、身份信息和支付记录不放入附件。
+将 audit.zip 解压到项目根目录，保留 outputs 下的相对路径后，在有相同 benchmark 数据的仓库根目录执行。仅核对分数无需权重、CUDA 或重复生成答案。附件包含 15 组正式预测、配置、指标和摘要，另含 21 组开发集步长实验的逐题输出。模型权重、身份信息和支付记录不放入附件。
 
 ```bash
 sha256sum --quiet -c outputs/submission.sha256
@@ -45,6 +45,7 @@ uv run --locked --group probe python experiments/formal-v1/audit.py
 uv run --locked --group probe python experiments/time-strat/audit.py
 uv run --locked --group probe python experiments/time-strat/audit.py --uniform
 uv run --locked --group probe python experiments/time-max/paired.py
+uv run --locked --group probe python experiments/rho-dev/report.py
 uv run --locked --group probe python experiments/time-strat/report.py
 uv run --locked --group probe --with matplotlib python experiments/time-strat/curves.py
 ```

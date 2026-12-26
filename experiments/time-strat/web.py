@@ -1,6 +1,7 @@
 """Build the self-contained report using the audited README and paired examples."""
 
 import base64
+import csv
 import json
 import re
 from pathlib import Path
@@ -133,8 +134,42 @@ for key, title in [
     figs.append(f"<figure>{grid}</div><figcaption>{title}</figcaption></figure>")
 s = s.replace("@ordergrids", "".join(figs))
 
+with Path("experiments/rho-dev/summary.csv").open() as fp:
+    sweep = {(r["difficulty"], float(r["rho"])): r for r in csv.DictReader(fp)}
+assert len(sweep) == 21
+body = []
+for rho in (0, 0.00001, 0.0001, 0.0005, 0.001, 0.005, 0.01):
+    easy = sweep["easy", rho]
+    values = ["同步" if not rho else f"{rho:.5f}".rstrip("0")]
+    values += [
+        f"{float(sweep[d, rho]['em_pct']):.1f}%" for d in ("easy", "medium", "hard")
+    ]
+    values += [
+        f"{easy['gain']} / {easy['loss']}",
+        easy["early_wrong"],
+        f"{float(easy['early_mean_step']):.1f}",
+    ]
+    tag = "b" if rho == 0.001 else "span"
+    body.append(
+        "<tr>" + "".join(f"<td><{tag}>{v}</{tag}></td>" for v in values) + "</tr>"
+    )
+s = s.replace("@rhoRows", "".join(body))
+rows = []
+for d in ("easy", "medium", "hard"):
+    for group, label in zip(
+        ("given", "early", "mid", "late"), ("已知", "早期", "中期", "晚期")
+    ):
+        cells = []
+        for rho in (0.00001, 0.0001, 0.0005, 0.001, 0.005, 0.01):
+            value = float(sweep[d, rho][group + "_mean_step"])
+            alpha = min(0.42, (value - 1) ** 0.5 / 12)
+            cells.append(
+                f'<td style="background:rgba(49,78,205,{alpha:.3f})">{value:.2f}</td>'
+            )
+        rows.append(f"<tr><td>{d.title()} · {label}</td>" + "".join(cells) + "</tr>")
+s = s.replace("@stepRows", "".join(rows))
 names = re.findall('<section data-name="(.*?)">', s)
-assert len(names) == 12
+assert len(names) == 14
 menu = ""
 for i, name in enumerate(names, 1):
     n = f"{i:02}"
