@@ -15,7 +15,11 @@ const assert = require('node:assert/strict')
     await page.screenshot({path:'outputs/paper/mobile.png'})
     await page.getByLabel('章节').selectOption('s06')
     await page.locator('#conf').fill('9990')
-    assert.equal(await page.locator('output').textContent(),'100.0%')
+    assert.equal(await page.locator('#step').textContent(),'100.0%')
+    for (const [v,n] of [[1,39],[3,44],[9,55],[12,81]]) {
+      await page.locator('#clockStep').fill(String(v))
+      assert.equal(await page.locator('#nfixed').textContent(),n+' / 81 格')
+    }
     await page.getByText('字 ＋',{exact:true}).click()
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
     await page.reload()

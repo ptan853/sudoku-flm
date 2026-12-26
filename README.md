@@ -4,7 +4,7 @@
 
 **Hard 结果**　动态分层版答对 1,587 道，比自跑 FLM 多 598 道。追加的独立均匀版答对 1,622 道。分层版在 Medium 也有提升，在 Easy 下降 3.00 个百分点。独立版在三档中都高于分层版，每组仅一次训练。
 
-[交互报告（下载后用浏览器打开）](docs/report.html) · [PDF 报告](docs/sudoku-flm.pdf) · [文字版](docs/report.md) · [方法与证据](docs/method.md) · [复现与核验](docs/reproduce.md) · [逐题样例](docs/examples.md) · [分层冻结方案](experiments/time-strat/README.md) · [独立追加方案](experiments/time-max/extension.md)
+[交互报告（下载后用浏览器打开）](docs/report.html) · [PDF 报告](docs/sudoku-flm.pdf) · [文字版](docs/report.md) · [定格顺序与难度](docs/order.md) · [方法与证据](docs/method.md) · [复现与核验](docs/reproduce.md) · [逐题样例](docs/examples.md) · [分层冻结方案](experiments/time-strat/README.md) · [独立追加方案](experiments/time-max/extension.md)
 
 <!-- scores -->
 ## 当前正式结果

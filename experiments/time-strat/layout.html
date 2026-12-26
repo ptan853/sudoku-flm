@@ -35,9 +35,10 @@ aside,.formula{margin:1em 0;background:var(--soft);padding:.8em 1.1em;border-lef
 input{width:55%;accent-color:var(--blue)}img{display:block;width:100%}.demo{border:1px solid var(--line);padding:1em;margin:1em 0}
 .demo .track{margin-top:.8em}.refs{font-size:.86em;line-height:1.7;overflow-wrap:anywhere}
 @media screen and (max-width:780px){main{width:100%}section{margin:10px 0;padding:6%}nav{gap:4px}nav b{display:none}select{width:44%}button{padding:5px 7px}h1{font-size:2em}h2{font-size:1.5em}.hero,.pair,.triple{grid-template-columns:1fr;gap:12px}.grid{max-width:320px;margin:auto}.hero figure{max-width:320px;margin:auto}.metrics{padding:1em;flex-wrap:wrap;gap:1em}.metrics b{font-size:1.55em}.strip{gap:1px}.strip i{font-size:.58em}.demoStrip .strip{display:grid;grid-template-columns:repeat(16,1fr)}.formula{font-size:.95em;overflow-wrap:anywhere}.bar{grid-template-columns:5em 1fr 4em;font-size:.8em}.flex{flex-wrap:wrap}header,footer{font-size:.7em}}
-@media print{#s02,#s03,#s07{font-size:14.8px;line-height:1.53}#s02 td,#s02 th{padding:.28em .42em}#s02 .wide,#s03 .wide,#s07 .wide{margin:.4em 0 .55em}#s07 .bar{margin:.42em 0}#s08{font-size:14.7px;line-height:1.54}#s08 .wide{margin:.5em 0}#s08 td,#s08 th{padding:.29em .4em}#s01 .hero{margin:1.1em 0}#s01 .bar{margin:.45em 0}#s05 .metrics{margin:1em 0}#s06,#s10{font-size:16px;line-height:1.72}}
+@media print{#s02,#s03,#s07{font-size:14.8px;line-height:1.53}#s02 td,#s02 th{padding:.28em .42em}#s02 .wide,#s03 .wide,#s07 .wide{margin:.4em 0 .55em}#s07 .bar{margin:.42em 0}#s09{font-size:14.7px;line-height:1.54}#s09 .wide{margin:.5em 0}#s09 td,#s09 th{padding:.29em .4em}#s01 .hero{margin:1.1em 0}#s01 .bar{margin:.45em 0}#s05 .metrics{margin:1em 0}#s06,#s12{font-size:16px;line-height:1.72}}
 @page{size:A4;margin:0}
 @media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:#fff;font-size:15.5px;line-height:1.62}main{max-width:none}section{margin:0;width:210mm;height:296.7mm;padding:13mm 16mm 16mm;position:relative;break-after:page}section:last-child{break-after:auto}footer{position:absolute;bottom:10mm;left:16mm;right:16mm;margin:0}nav,.demo{display:none}.wide{overflow:visible}a{text-decoration:none}h1{font-size:2.48em}td,th{padding:.4em .42em}h3{margin-top:.9em}p{margin:.58em 0}}
+@media print{#s11{font-size:15px}#s12{line-height:1.62}}
 </style>
 <nav><b>Sudoku FLM</b><select aria-label="章节" onchange="location.hash=this.value">@menu</select><div><button onclick="zoomBy(-1)">字 −</button> <button onclick="zoomBy(1)">字 ＋</button> <button onclick="print()">打印 / PDF</button></div></nav>
 <main>
@@ -165,6 +166,24 @@ input{width:55%;accent-color:var(--blue)}img{display:block;width:100%}.demo{bord
 </table></div><p>最大概率调度下，早期格更早结束，晚期格平均多得到约 5 步更新。这个现象符合优先完成简单格的假设。去掉额外头后以相同种子重新训练，92 个共享 EMA 张量逐项相同，同步和最大概率推理的逐题输出也一致。后续使用单头，参数量与自跑 FLM 相同。</p>
 <aside>同步组的 29.8% 来自逐格时间训练的模型。原始 FLM 在训练中整题共享时间，二者的训练条件不同。</aside>
 </section>
+<section data-name="同盘生成顺序">
+<h2>同一道题，哪些空格先定下来？</h2>
+<p>每轮所有格子同时预测。这里的“先后”指每格首次到达终点、写入最终数字的时间。下图来自独立均匀版在 Hard 开发集第 39 号题的真实轨迹。</p>
+<div class="triple order">@ordergrids</div>
+<figcaption>灰底是已知格。左、中两图的数字分别表示逻辑轮次和网络定格步，深色表示更晚。右图显示已定格的答案。此例是按题序首个两条规则可解、至少需要 7 轮、模型答对且定格至少用 8 步的样本。</figcaption>
+<div class="demo"><label for="clockStep">拖动查看已定格的答案　<b id="tick">第 3 步</b></label><div class="flex"><input type="range" id="clockStep" min="1" max="12" value="3"><output id="nfixed">44 / 81 格</output></div></div>
+<h3>51,000 个原空格的定格时间</h3>
+<div class="wide"><table><tr><th>逻辑难度</th><th>格数</th><th>平均步数</th><th>中位步数</th><th>单格正确率</th></tr>
+<tr><td>1–3 轮</td><td>24,890</td><td>2.11</td><td>2</td><td>99.65%</td></tr>
+<tr><td>4–6 轮</td><td>15,536</td><td>4.72</td><td>3</td><td>95.84%</td></tr>
+<tr><td>7 轮及以上</td><td>6,830</td><td>8.15</td><td>5</td><td>84.89%</td></tr>
+<tr><td>两条规则未解</td><td>3,744</td><td>9.73</td><td>6</td><td>78.47%</td></tr></table></div>
+<h3>同盘中比较逻辑轮次不同的两个空格</h3>
+<div style="display:flex;height:16px"><span style="background:#314ecd;width:68.15%"></span><span style="background:#8f9ebc;width:22.8%"></span><span style="background:#b53218;width:9.05%"></span></div>
+<figcaption class="legend"><span style="--c:#314ecd">简单格先完成 68.15%</span><span style="--c:#8f9ebc">同时 22.80%</span><span style="--c:#b53218">较难格先完成 9.05%</span></figcaption>
+<p>共 972,394 对，排除已知格与规则未解格。只比较初始候选数相同的 233,694 对，仍有 65.07% 是简单格先完成。模型的推进顺序与逻辑难度相关，尚不能据此断定它执行了相同的排除算法。</p>
+<aside>顺序一致记 1 分，同时记半分，反序记 0 分。先在每盘内平均，再对 996 道有可比格对的题等权平均，最大概率调度得分为 78.96%，正确率头为 63.78%。</aside>
+</section>
 <section data-name="正式结果">
 <h2>三档难度的正式结果</h2>
 <p>主实验按位置分层抽样。对每个位置，将 [0,1) 均分为 256 层，每层取一点后打乱分给批内 256 道题。各位置独立打乱。追加版对每格直接独立均匀抽样。两者的单题时间向量分布相同，批内相关性不同。</p>
@@ -186,6 +205,26 @@ input{width:55%;accent-color:var(--blue)}img{display:block;width:100%}.demo{bord
 <p>看第 6 行。独立版把第 3 列的 3 填成 2，导致同行出现两个 2。分层版交换了三个数字，单看该行每个数字仍然只出现一次。局部计数合规的答案，整盘也可能出错。</p>
 <p>这里取正式题序中第一道固定线索版答对、两种动态版都答错的题，编号从 0 开始。首图第 2 号题按相反条件选取。正式记录只包含最终输出，无法据此断定误判发生的时刻。</p>
 </section>
+<section data-name="Easy 的收益与代价">
+<h2>Easy 的提升为什么只有 0.30 个百分点？</h2>
+<p>这个数字来自追加的独立均匀版。预先登记的分层版在 Easy 下降了 3.00 个百分点。把相同的 2,000 道正式题按逻辑轮次分组，可以看出两版各自在哪些题上失分。</p>
+<h3>先看最容易的 990 道题</h3>
+<div class="wide"><table><tr><th>整盘难度</th><th>题数</th><th>自跑 FLM</th><th>分层动态</th><th>独立动态</th></tr>
+<tr><td>3 轮内可解</td><td>990</td><td>987</td><td>961（−26）</td><td>978（−9）</td></tr>
+<tr><td>其余题目</td><td>1,010</td><td>924</td><td>890（−34）</td><td>939（+15）</td></tr>
+<tr><td>合计</td><td>2,000</td><td>1,911</td><td>1,851（−60）</td><td>1,917（+6）</td></tr></table></div>
+<figcaption>表内为整盘正确数，括号内是相对自跑 FLM 的净变化。两条规则未解的题计入其余题目。</figcaption>
+<p>最容易的一组只剩 3 道可提升。独立版在这一组反而少解对 9 道，抵消了另一组新增的 15 道中的大半。按题配对重抽 3,000 次，整体差值的 95% 区间为 −0.85 至 +1.40 个百分点，尚不能断言有稳定提升。</p>
+<h3>再看每格的难度构成</h3>
+<div class="wide"><table><tr><th>难度</th><th>3 轮后仍空</th><th>早期格错填数</th><th>其余格错填数</th></tr>
+<tr><td>Easy</td><td>6.07%</td><td class="bad">338 → 495</td><td>574 → 370</td></tr>
+<tr><td>Medium</td><td>22.77%</td><td>539 → 150</td><td>3,580 → 1,146</td></tr>
+<tr><td>Hard</td><td>51.52%</td><td>1,064 → 285</td><td>14,205 → 6,013</td></tr></table></div>
+<figcaption>“3 轮后仍空”以原空格为分母。箭头从自跑 FLM 指向独立动态版。早期指逻辑第 1–3 轮能确定的格子。</figcaption>
+<p>Easy 的早期格多错 157 个，其余格少错 204 个。到了 Medium 和 Hard，两类格子的错误都减少。Hard 需要至少 7 轮或两条规则解不完的题，贡献了 633 道净增中的 532 道。</p>
+<aside><b>更严格的阈值能否挽回早期格？</b>　正式预测只保留了最终答案，无法判断这些错误在哪一步出现。降低 ρ 会减小候选步长，但能否改善整盘准确率，仍要在相同初始噪声下比较。</aside>
+<h3>待验证的参数假设</h3><p>计划仅在开发集比较同步调度和 ρ 取 0.00001、0.0001、0.0005、0.001、0.005、0.01 的六组调度。若放慢推进能减少早期错填，且没有抵消困难格的收益，才支持收紧 Easy 的调度参数。该对照尚未运行。</p>
+</section>
 <section data-name="结论与局限">
 <h2>生成顺序带来了什么？</h2>
 <p>在相同参数量、训练步数与前向预算下，分层动态版在 Hard 上比自跑 FLM 多解对 598 道。相较固定线索版，分层动态版多解对 423 道。Easy 则低于自跑 FLM，61 道错转对、121 道对转错。149 道错题都错在原空格。独立版 Easy 比自跑多答对 6 道，仍低于固定线索版。</p>
@@ -203,6 +242,22 @@ input{width:55%;accent-color:var(--blue)}img{display:block;width:100%}.demo{bord
 <script>
 function zoomBy(d){const r=document.documentElement;r.style.setProperty('--size',Math.max(16,Math.min(27,parseFloat(getComputedStyle(r).getPropertyValue('--size'))+d))+'px')}
 document.querySelector('#conf').oninput=function(){const v=this.value/10000,p=Math.min(100,.1/Math.max(1-v,1e-8));document.querySelector('#c').textContent=(v*100).toFixed(2)+'%';document.querySelector('#step').textContent=p.toFixed(1)+'%';document.querySelector('#fill').style.width=p+'%'}
+const slider=document.getElementById('clockStep')
+function showStep(v){
+ const panel=document.querySelector('.order figure:last-child')
+ let fixed=panel.querySelectorAll('i.given').length
+ panel.querySelectorAll('[data-step]').forEach(el=>{
+   const visible=+el.dataset.step<=v
+   el.textContent=visible?el.dataset.answer:''
+   if(visible)fixed++
+ })
+ document.getElementById('tick').textContent='第 '+v+' 步'
+ document.getElementById('nfixed').textContent=fixed+' / 81 格'
+ panel.querySelector('figcaption').textContent='第 '+v+' 步已定格的数字'
+}
+slider.oninput=()=>showStep(+slider.value)
+window.addEventListener('beforeprint',()=>showStep(3))
+window.addEventListener('afterprint',()=>showStep(+slider.value))
 const menu=document.querySelector('select')
 
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)menu.value=e.target.id}),{rootMargin:'-20% 0px -60% 0px'})

@@ -64,3 +64,7 @@ uv run --locked --group probe --with matplotlib python experiments/time-strat/cu
 同一划分内，三档难度共用终盘，训练、开发和正式分别共用 48,000、1,000、2,000 个终盘。分档独立训练与计分，不能将三档汇总解释为 6,000 个独立测试终盘。
 
 [正式评测](../src/sudoku_flm/final_eval.py)只传入前 91 位，生成后取剩余位置比对。两种[动态调度](../src/sudoku_flm/token_time.py)都从高斯噪声开始预测 81 个答案数字，只把分隔符固定为已知格式。训练时使用带噪标注，推理步长只依赖模型输出、当前状态和预设时间表。开发集用于方法选择，独立均匀版的正式比较属于看到分层版 Hard 结果后追加的分析。
+
+## 定格顺序分析
+
+在完整开发数据和审计包已恢复后运行 `python experiments/time-strat/order.py`。该脚本重算同盘比较与三档错格统计，更新用于网页版的 order-example.json。运行 `python experiments/time-strat/web.py` 后，第 8 节可拖动滑块查看第 1 至 12 步，打印时展示第 3 步。
