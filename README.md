@@ -2,6 +2,8 @@
 <p align="center"><strong>并行预测整盘数独，让每一格按自己的节奏定格。</strong></p>
 
 <p align="center">
+  <a href="#直接求解">运行示例</a> ·
+  <a href="https://github.com/ptan853/sudoku-flm/releases/tag/models-v1">预训练权重</a> ·
   <a href="docs/sudoku-flm.pdf">研究报告</a> ·
   <a href="docs/method.md">方法与公式</a> ·
   <a href="docs/reproduce.md">复现指南</a> ·
@@ -11,6 +13,20 @@
 ![Hard 开发集第 39 题的定格回放。第 1 步确定 9 个空格，第 10 步累计 34 个，第 12 步全部 51 个空格定格。](docs/sudoku.gif)
 
 **Hard 开发集 · 第 39 题**　深色数字是题面，蓝色是此前已定格的答案，绿色是这一步新定格的答案。右侧柱形图只统计原空格。这盘在第 12 步全部定格并答对，正式评测仍执行 180 次前向。[逐格记录](experiments/time-strat/order-example.json) · [下载交互报告](https://github.com/ptan853/sudoku-flm/releases/latest/download/report.html)
+
+## 直接求解
+
+安装 [uv](https://docs.astral.sh/uv/) 后，运行下面三行即可尝试上图的题目。首次运行会安装依赖并下载 Hard 权重（约 109 MiB），无需训练或生成数据。
+
+```bash
+git clone --recurse-submodules https://github.com/ptan853/sudoku-flm.git
+cd sudoku-flm
+uv run --locked --group probe --with safetensors==0.5.3 python solve.py --example
+```
+
+用 `--puzzle` 替换 `--example` 即可输入自己的题目，按行写 81 个数字，空格用 `0` 或 `.`。模型单次生成，程序检查线索和数独规则，失败时保留原始预测。不同设备和随机噪声可能改变定格顺序或答案。
+
+[三档权重与使用说明](docs/inference.md) · [自定义输入、离线运行及 JSON 输出](docs/inference.md#输入自己的题目)
 
 ## 为什么每格需要自己的时间？
 
@@ -45,15 +61,13 @@ Hard 多解对 **633 题**。Easy 仅多解对 6 题，固定线索版在该档�
 
 </details>
 
-## 快速开始
+## 复现实验
 
 **复核报告数字**　下载并解压[完整提交包](https://github.com/ptan853/sudoku-flm/releases/latest/download/sudoku-flm-task2.zip)，在解压目录运行 `python verify.py`。只需 Python 3.12 标准库，可重算 15 组正式成绩。
 
 **运行项目**　使用 Python 3.12 和 [uv](https://docs.astral.sh/uv/)，从包含固定版本 [S-FLM](https://github.com/jdeschena/s-flm/tree/30def79976ca3b1cdcb5fcbfa0165524e44001de) 的仓库开始。
 
 ```bash
-git clone --recurse-submodules https://github.com/ptan853/sudoku-flm.git
-cd sudoku-flm
 uv sync --locked --group probe
 uv run --locked --group probe pytest -q
 uv run --locked --group probe sudoku-data generate --profile smoke
