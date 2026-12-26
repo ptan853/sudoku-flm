@@ -34,6 +34,10 @@ uv run --locked --group probe sudoku-data check --profile smoke
 
 已有数据时跳过 generate。小样本每档 4 道训练、2 道开发、2 道评测。上面的 pytest 已包含 [CPU 端到端测试](../tests/test_cpu_pipeline.py)，用冻结清单核对上游源码，在 Hard 上执行一次更新和 180 次前向。只运行该项可用 `uv run --locked --group probe pytest -q tests/test_cpu_pipeline.py`。仅 Git 克隆版可额外运行 `uv run --locked --group probe python -m sudoku_flm.probe`，通过子模块提交号核对版本并写入 `outputs/probe.json`。完整训练前使用独立工作区，避免审计包的历史输出干扰训练。
 
+## 环境版本
+
+v1.8 增加了可选的 `inference` 组和 `sudoku-solve` 命令。已有依赖的锁定记录、训练代码和正式评测配置均未改变。当前校验清单更新了 `pyproject.toml`、`uv.lock` 的摘要和两处引用它们的清单摘要。原始文件和校验清单保留在 [v1.7 源码](https://github.com/ptan853/sudoku-flm/tree/44f87f2b1ec7cc5eec6ccab82e91539f3bc01773) 和 [v1.7 完整包](https://github.com/ptan853/sudoku-flm/releases/tag/task2-v1.7) 中。训练仍用 GPU 清单中的 safetensors 0.5.2，单题推理沿用 0.5.3。
+
 ## 准备训练环境
 
 在 Linux x86_64、Python 3.12、支持 BF16 的 NVIDIA GPU 环境中，从项目根目录执行。使用 Git 克隆时先初始化上游子模块。源码压缩包已包含上游文件，解压后跳过第一行。GPU 依赖含特定 PyTorch 版本的 FlashAttention wheel，按 [GPU 环境清单](../configs/gpu-requirements.txt) 安装。完整训练与仅复核已有成绩是两条独立路径。

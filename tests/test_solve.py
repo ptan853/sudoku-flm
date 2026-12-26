@@ -1,14 +1,11 @@
 import hashlib
-import importlib.util
 from io import BytesIO
 import json
 from pathlib import Path
 
 import pytest
 
-spec = importlib.util.spec_from_file_location("solve", Path("solve.py"))
-solve = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(solve)
+from sudoku_flm import solve
 
 
 def test_encode_only_clues():

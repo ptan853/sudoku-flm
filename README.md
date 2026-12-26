@@ -21,7 +21,7 @@
 ```bash
 git clone --recurse-submodules https://github.com/ptan853/sudoku-flm.git
 cd sudoku-flm
-uv run --locked --group probe --with safetensors==0.5.3 python solve.py --example
+uv run --locked --group inference sudoku-solve --example
 ```
 
 用 `--puzzle` 替换 `--example` 即可输入自己的题目，按行写 81 个数字，空格用 `0` 或 `.`。模型单次生成，程序检查线索和数独规则，失败时保留原始预测。不同设备和随机噪声可能改变定格顺序或答案。

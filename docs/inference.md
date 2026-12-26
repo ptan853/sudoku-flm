@@ -1,6 +1,14 @@
 # 用训练好的模型求解数独
 
-在[项目根目录](../README.md#直接求解)运行。完整提交包已包含上游代码，Git 克隆版需要执行 `git submodule update --init --recursive`。使用 Python 3.12 和 uv。推理复用锁定的 probe 依赖，额外加载 safetensors，无需 Lightning、FlashAttention 或训练数据。
+在[项目根目录](../README.md#直接求解)运行。完整提交包已包含上游代码，Git 克隆版需要执行 `git submodule update --init --recursive`。使用 Python 3.12 和 uv。推理依赖组 `inference` 复用 `probe` 并锁定 `safetensors==0.5.3`，无需 Lightning、FlashAttention 或训练数据。
+
+## 运行示例
+
+```bash
+uv run --locked --group inference sudoku-solve --example
+```
+
+也可以执行一次 `uv sync --locked --group inference`，激活虚拟环境后直接用 `sudoku-solve --example`。原有的 `python solve.py` 入口仍可用。训练环境另有 GPU 依赖，请在单独的环境中运行推理，避免同步时移除训练包。
 
 ## 选择模型
 
@@ -15,7 +23,7 @@
 ## 输入自己的题目
 
 ```bash
-uv run --locked --group probe --with safetensors==0.5.3 python solve.py --model hard --puzzle "006040002 230006080 090100504 000000290 001739048 900064700 060051000 302600000 000002000"
+uv run --locked --group inference sudoku-solve --model hard --puzzle "006040002 230006080 090100504 000000290 001739048 900064700 060051000 302600000 000002000"
 ```
 
 示例与 `--example` 同题。按行输入，空白字符会被忽略。用 `--model easy` 或 `--model medium` 切换权重。默认随机种子为 1，可用 `--seed 42` 修改。`--device auto` 优先选择支持 BF16 的 CUDA，其次是 Apple MPS，最后是 CPU。遇到加速后端兼容问题可指定 `--device cpu`。
@@ -31,7 +39,7 @@ uv run --locked --group probe --with safetensors==0.5.3 python solve.py --model 
 预先安装依赖并下载对应文件后，可完全离线启动。以下示例假设权重在项目根目录。
 
 ```bash
-uv run --offline --locked --group probe --with safetensors==0.5.3 python solve.py --example --weights hard.safetensors --device cpu --json
+uv run --offline --locked --group inference sudoku-solve --example --weights hard.safetensors --device cpu --json
 ```
 
-[原始训练与评测](reproduce.md) · [推理入口](../solve.py) · [动态采样器](../src/sudoku_flm/token_time.py)
+[原始训练与评测](reproduce.md) · [推理入口](../src/sudoku_flm/solve.py) · [动态采样器](../src/sudoku_flm/token_time.py)
