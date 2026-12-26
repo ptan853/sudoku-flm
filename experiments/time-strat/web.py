@@ -137,23 +137,30 @@ s = s.replace("@ordergrids", "".join(figs))
 with Path("experiments/rho-dev/summary.csv").open() as fp:
     sweep = {(r["difficulty"], float(r["rho"])): r for r in csv.DictReader(fp)}
 assert len(sweep) == 21
-body = []
-for rho in (0, 0.00001, 0.0001, 0.0005, 0.001, 0.005, 0.01):
-    easy = sweep["easy", rho]
-    values = ["同步" if not rho else f"{rho:.5f}".rstrip("0")]
-    values += [
-        f"{float(sweep[d, rho]['em_pct']):.1f}%" for d in ("easy", "medium", "hard")
-    ]
-    values += [
-        f"{easy['gain']} / {easy['loss']}",
-        easy["early_wrong"],
-        f"{float(easy['early_mean_step']):.1f}",
-    ]
-    tag = "b" if rho == 0.001 else "span"
-    body.append(
-        "<tr>" + "".join(f"<td><{tag}>{v}</{tag}></td>" for v in values) + "</tr>"
-    )
-s = s.replace("@rhoRows", "".join(body))
+levels = (0, 0.00001, 0.0001, 0.0005, 0.001, 0.005, 0.01)
+difficulties = ("easy", "medium", "hard")
+best = {d: max(int(sweep[d, r]["correct"]) for r in levels) for d in difficulties}
+tables = {"accuracy": [], "changes": []}
+for rho in levels:
+    label = "同步" if not rho else f"{rho:.5f}".rstrip("0")
+    if rho == 0.001:
+        label += "（原参数）"
+    row = {key: [f'<th scope="row">{label}</th>'] for key in tables}
+    for d in difficulties:
+        record = sweep[d, rho]
+        n, gain, loss = (int(record[k]) for k in ("correct", "gain", "loss"))
+        assert n == int(sweep[d, 0.001]["correct"]) + gain - loss
+        assert n / 10 == float(record["em_pct"])
+        score = f"{n / 10:.1f}%"
+        change = f"{gain} / {loss}" if rho != 0.001 else "—"
+        for key, value in (("accuracy", score), ("changes", change)):
+            if n == best[d]:
+                value = f"<b>{value}</b>"
+            row[key].append(f"<td>{value}</td>")
+    for key in tables:
+        tables[key].append("<tr>" + "".join(row[key]) + "</tr>")
+for key, lines in tables.items():
+    s = s.replace("@" + key + "Rows", "".join(lines))
 rows = []
 for d in ("easy", "medium", "hard"):
     for group, label in zip(

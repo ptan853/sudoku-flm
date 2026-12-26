@@ -40,6 +40,11 @@ input{width:55%;accent-color:var(--blue)}img{display:block;width:100%}.demo{bord
 @media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:#fff;font-size:15.5px;line-height:1.62}main{max-width:none}section{margin:0;width:210mm;height:296.7mm;padding:13mm 16mm 16mm;position:relative;break-after:page}section:last-child{break-after:auto}footer{position:absolute;bottom:10mm;left:16mm;right:16mm;margin:0}nav,.demo{display:none}.wide{overflow:visible}a{text-decoration:none}h1{font-size:2.48em}td,th{padding:.4em .42em}h3{margin-top:.9em}p{margin:.58em 0}}
 #s13 tr:nth-child(4n+2) td{border-top:2px solid #8798bd}
 @media print{#s11,#s12,#s13{font-size:15px}#s13 td,#s13 th{padding:.27em .4em}#s14{line-height:1.62}}
+#s12 table{table-layout:fixed;min-width:345px}
+#s12 th:first-child{width:32%}
+#s12 th[scope=row]{background:transparent;font-weight:400}
+#s12 td,#s12 th{padding:.22em .5em}
+@media print{#s12{line-height:1.5}#s12 h3{margin:.68em 0 .25em}#s12 .wide{margin:.25em 0}#s12 td,#s12 th{padding:.19em .48em}}
 </style>
 <nav><b>Sudoku FLM</b><select aria-label="章节" onchange="location.hash=this.value">@menu</select><div><button onclick="zoomBy(-1)">字 −</button> <button onclick="zoomBy(1)">字 ＋</button> <button onclick="print()">打印 / PDF</button></div></nav>
 <main>
@@ -67,7 +72,7 @@ input{width:55%;accent-color:var(--blue)}img{display:block;width:100%}.demo{bord
 <p>序列的前 91 位是传入生成器的题面及标记，后 89 位是答案的 81 个数字和 8 个分隔符。在 validation 上固定题序，推理种子为 1，批量为 64，每题只生成一次，固定 180 次前向。</p>
 <aside><b>整盘准确率 EM</b>　89 个位置全部与标准解匹配的题数 ÷ 2,000。<br>一次错填即整盘失败。全程不做求解器修补、重采样或投票。</aside>
 <p>辅助统计分别记录已知数字出错和原空格出错的题数，允许重叠。按题号配对两组输出，由错转对的题数减去由对转错的题数，得到净增答对数。</p>
-<h3>基线复现　<span class="tag">差值单位为百分点</span></h3><div class="wide"><table>
+<h3>基线复现　<span class="tag">Validation · 每档 2,000 题 · 差值为百分点</span></h3><div class="wide"><table>
 <tr><th>难度</th><th>论文 FLM</th><th>复现答对数</th><th>复现准确率</th><th>差值</th></tr>
 <tr><td>Easy</td><td>94.20%</td><td>1,911</td><td>95.55%</td><td>+1.35</td></tr>
 <tr><td>Medium</td><td>82.70%</td><td>1,616</td><td>80.80%</td><td>-1.90</td></tr>
@@ -80,7 +85,7 @@ input{width:55%;accent-color:var(--blue)}img{display:block;width:100%}.demo{bord
 <figure class="demoStrip"><div class="strip">@strip</div><figcaption>同一注意力头的 32 对通道，从左到右按频率顺序排列。区域轴区分题面与答案。</figcaption>
 <div class="legend tag"><span style="--c:#314ecd">行 · 11 对</span><span style="--c:#087963">列 · 11 对</span><span style="--c:#9c461d">区域 · 10 对</span></div></figure>
 <h3>固定已知线索</h3><p>在三维版基础上，我们还测试固定线索。训练时只给原空格加噪并计算交叉熵，推理时始终保留题面已知数字及分隔符。该组同时改变了训练掩码和推理规则，不能将其增益全部归因于其中一项。</p>
-<h3>Hard 开发集对照</h3>
+<h3>Hard 开发集对照　<span class="tag">Dev · 1,000 题</span></h3>
 <figcaption>每个推理种子评测相同的 1,000 道题，前三个数值列为整题答对数。</figcaption><div class="wide"><table>
 <tr><th>设置</th><th>种子 1</th><th>种子 2</th><th>种子 3</th><th>平均准确率</th></tr>
 <tr><td>一维基线</td><td>497</td><td>506</td><td>523</td><td>50.87%</td></tr>
@@ -98,7 +103,7 @@ input{width:55%;accent-color:var(--blue)}img{display:block;width:100%}.demo{bord
 <h3>两种约束</h3>
 <p>令 p(i,d) 为位置 i 对数字 d 的 12 类 softmax 概率。对每个行、列、宫 g，令 s(g,d) 为组内各格预测 d 的概率之和。27 个组与 9 个数字共有 243 种组合。</p>
 <div class="formula">Count = Σ<sub>g,d</sub> (s(g,d) − 1)² / 243<br>Pair = 2 Σ<sub>g,d</sub> Σ<sub>i &lt; j ∈ g</sub> p(i,d) p(j,d) / 243</div><p>Count 约束每个数字的期望出现次数，Pair 惩罚不同格子对同一数字的概率重叠。辅助损失乘以共用系数 0.322407 后加到原交叉熵上。所有方案均保持原始采样流程。</p>
-<h3>Hard 开发集　<span class="tag">三个推理种子的平均整盘准确率</span></h3><div class="wide"><table>
+<h3>Hard 开发集　<span class="tag">Dev · 1,000 题 · 三个种子取平均</span></h3><div class="wide"><table>
 <tr><th>训练方案</th><th>辅助项处理</th><th>平均准确率</th></tr>
 <tr><td>交叉熵</td><td>无</td><td>50.87%</td></tr>
 <tr><td>Count A</td><td>全部使用预测分布</td><td>44.23%</td></tr>
@@ -119,7 +124,7 @@ input{width:55%;accent-color:var(--blue)}img{display:block;width:100%}.demo{bord
 <p>每轮寻找只剩一个候选数的格子，或某数字在一行、一列、一宫中唯一可填的位置，下一轮才使用本轮新填的数字。用首次确定的轮次分组。这些规则只用于分析，模型求解时看不到分组结果。</p>
 <h3>从第 1 步起一直正确的空格占比</h3>@earlybars
 <figcaption>横轴从 0 到 100%。逻辑排除轮次描述题目结构，前向步数描述模型计算进度。</figcaption>
-<h3>从指定步到结束一直正确的占比</h3><div class="wide"><table>
+<h3>从指定步到结束一直正确的占比　<span class="tag">Hard Dev · 1,000 题</span></h3><div class="wide"><table>
 <tr><th>逻辑排除轮次</th><th>第 1 步</th><th>第 30 步</th><th>第 90 步</th><th>第 180 步</th></tr>
 <tr><td>1 至 3 轮</td><td>97.45%</td><td>97.89%</td><td>98.11%</td><td>98.41%</td></tr>
 <tr><td>4 至 6 轮</td><td>68.75%</td><td>79.37%</td><td>83.09%</td><td>84.59%</td></tr>
@@ -149,7 +154,7 @@ input{width:55%;accent-color:var(--blue)}img{display:block;width:100%}.demo{bord
 <h2>同一份权重，三种推理方式</h2>
 <p>用独立均匀时间训练双头模型。额外的正确率头把 512 维隐状态线性投影为一个标量，经 sigmoid 得到置信度。标签是当前最大概率类别是否等于正确数字。二元交叉熵的梯度只更新辅助头。</p>
 <p>我们让同一个模型分别按全局时间、正确率头、分类最大概率推进。三组共享 EMA、题目和初始噪声，推理种子为 1。下面仅比较 Hard 开发集的 1,000 道题。</p>
-<h3>整盘准确率</h3>@confbars
+<h3>整盘准确率　<span class="tag">Hard Dev · 1,000 题</span></h3>@confbars
 <div class="wide"><table>
 <tr><th>推理方式</th><th>整题正确</th><th>已知数字错题</th><th>原空格错题</th><th>原空格错格数</th></tr>
 <tr><td>同步时间</td><td>298</td><td>60</td><td>702</td><td>10,264</td></tr>
@@ -158,7 +163,7 @@ input{width:55%;accent-color:var(--blue)}img{display:block;width:100%}.demo{bord
 </table></div>
 <figcaption>同一题可同时出现已知数字和原空格错误。原空格共 51,000 个。</figcaption>
 <h3>最大概率更善于选出可以先填的格子</h3><p>相较同步推理，最大概率调度使 550 道题从错变对，12 道从对变错。两种动态组均保持已知数字不出错。为解释空格差距，我们在第一步按各自置信度取前 25,500 个空格。正确率头选出的格子错 3,047 个，最大概率只错 1,017 个。后者在相同覆盖率下更善于挑出可优先确定的格子。按实际规则，首次前向定格的 12,058 个原空格仍有 33 个错误。</p>
-<h3>不同难度的格子得到了多少次更新？</h3>
+<h3>不同难度格子的更新次数　<span class="tag">Hard Dev · 1,000 题</span></h3>
 <figcaption>按离线逻辑轮次分组，列出平均定格步数及最终单格准确率。</figcaption><div class="wide"><table>
 <tr><th>难度分组</th><th>正确率头步数</th><th>最大概率步数</th><th>正确率头准确率</th><th>最大概率准确率</th></tr>
 <tr><td>早期</td><td>2.69</td><td>2.11</td><td>96.93%</td><td>99.65%</td></tr>
@@ -173,7 +178,7 @@ input{width:55%;accent-color:var(--blue)}img{display:block;width:100%}.demo{bord
 <div class="triple order">@ordergrids</div>
 <figcaption>灰底是已知格。左、中两图的数字分别表示逻辑轮次和网络定格步，深色表示更晚。右图显示已定格的答案。此例是按题序首个两条规则可解、至少需要 7 轮、模型答对且定格至少用 8 步的样本。</figcaption>
 <div class="demo"><label for="clockStep">拖动查看已定格的答案　<b id="tick">第 3 步</b></label><div class="flex"><input type="range" id="clockStep" min="1" max="12" value="3"><output id="nfixed">44 / 81 格</output></div></div>
-<h3>51,000 个原空格的定格时间</h3>
+<h3>51,000 个原空格的定格时间　<span class="tag">Hard Dev · 1,000 题</span></h3>
 <div class="wide"><table><tr><th>逻辑难度</th><th>格数</th><th>平均步数</th><th>中位步数</th><th>单格正确率</th></tr>
 <tr><td>1–3 轮</td><td>24,890</td><td>2.11</td><td>2</td><td>99.65%</td></tr>
 <tr><td>4–6 轮</td><td>15,536</td><td>4.72</td><td>3</td><td>95.84%</td></tr>
@@ -189,11 +194,11 @@ input{width:55%;accent-color:var(--blue)}img{display:block;width:100%}.demo{bord
 <h2>三档难度的正式结果</h2>
 <p>主实验按位置分层抽样。对每个位置，将 [0,1) 均分为 256 层，每层取一点后打乱分给批内 256 道题。各位置独立打乱。追加版对每格直接独立均匀抽样。两者的单题时间向量分布相同，批内相关性不同。</p>
 <p>分层版在训练前登记。看到 Hard 分层版成绩后，我们追加独立版正式对照。下表保留完整系列。@draft</p>
-<h3>整盘准确率　<span class="tag">每档 2,000 道，每题一次，单位为 %</span></h3>
+<h3>整盘准确率　<span class="tag">Validation · 每档 2,000 题 · 单位为 %</span></h3>
 <div class="accent">@t8</div>
 <figcaption>论文列来自文献 [1] 表 1。三维位置组只替换 RoPE，固定线索组进一步保留已知格。两种动态版均重新生成 81 个数字。</figcaption>
 <p>Hard 正式集上，分层版比固定线索多解对 423 道，独立版多解对 458 道。两种动态版之间，仅独立版答对 188 道，仅分层版答对 153 道，净差为 35 道。两版已知数字错误题数均为零，独立版错填 6,298 个原空格，分层版错填 6,804 个。独立版在 Easy、Medium、Hard 依次比分层版多解对 66、55、35 道。</p>
-<h3>答对题数、相对提升与计算开销</h3>
+<h3>答对题数、相对提升与计算开销　<span class="tag">Validation · 每档 2,000 题</span></h3>
 <figcaption>相对提升单位为百分点，训练和评测单位为单卡小时。@draft</figcaption>@t9
 <p>每个模型有 28,559,116 个参数。使用单卡 RTX 4090，训练时间包含开发预览和存档。独立版 Hard 追加评测与分层版 Medium 训练共享设备，因此评测时间不能直接用于测速比较，费用也不能重复相加。提前定格后仍执行 180 次全序列前向，本实验未证实推理加速。</p>
 <aside>@compare</aside>
@@ -209,14 +214,14 @@ input{width:55%;accent-color:var(--blue)}img{display:block;width:100%}.demo{bord
 <section data-name="Easy 的收益与代价">
 <h2>Easy 的提升为什么只有 0.30 个百分点？</h2>
 <p>这个数字来自追加的独立均匀版。预先登记的分层版在 Easy 下降了 3.00 个百分点。把相同的 2,000 道正式题按逻辑轮次分组，可以看出两版各自在哪些题上失分。</p>
-<h3>先看最容易的 990 道题</h3>
+<h3>按整盘难度分组　<span class="tag">Easy Validation · 2,000 题</span></h3>
 <div class="wide"><table><tr><th>整盘难度</th><th>题数</th><th>自跑 FLM</th><th>分层动态</th><th>独立动态</th></tr>
 <tr><td>3 轮内可解</td><td>990</td><td>987</td><td>961（−26）</td><td>978（−9）</td></tr>
 <tr><td>其余题目</td><td>1,010</td><td>924</td><td>890（−34）</td><td>939（+15）</td></tr>
 <tr><td>合计</td><td>2,000</td><td>1,911</td><td>1,851（−60）</td><td>1,917（+6）</td></tr></table></div>
 <figcaption>表内为整盘正确数，括号内是相对自跑 FLM 的净变化。两条规则未解的题计入其余题目。</figcaption>
 <p>最容易的一组只剩 3 道可提升。独立版在这一组反而少解对 9 道，抵消了另一组新增的 15 道中的大半。按题配对重抽 3,000 次，整体差值的 95% 区间为 −0.85 至 +1.40 个百分点，尚不能断言有稳定提升。</p>
-<h3>再看每格的难度构成</h3>
+<h3>每格的难度构成　<span class="tag">Validation · 每档 2,000 题</span></h3>
 <div class="wide"><table><tr><th>难度</th><th>3 轮后仍空</th><th>早期格错填数</th><th>其余格错填数</th></tr>
 <tr><td>Easy</td><td>6.07%</td><td class="bad">338 → 495</td><td>574 → 370</td></tr>
 <tr><td>Medium</td><td>22.77%</td><td>539 → 150</td><td>3,580 → 1,146</td></tr>
@@ -227,19 +232,20 @@ input{width:55%;accent-color:var(--blue)}img{display:block;width:100%}.demo{bord
 <h3>如何判断是否有效</h3><p>放慢推进自然会减少提前定格的格子。要支持这个假设，还应看到早期格的最终错填数下降，而且整盘解对数增加。</p>
 </section>
 <section data-name="步长敏感性">
-<h2>放慢推进，能否减少 Easy 的错填？</h2>
-<p>每档取 1,000 道开发题，固定独立均匀版 EMA、初始噪声和 180 次前向预算。每题每组只生成一次。降低 ρ 会减小同一置信度下的候选步长，统一的进度下限保持不变。</p>
-<h3>三档整盘准确率与 Easy 逐题变化</h3>
-<div class="wide"><table><tr><th>ρ</th><th>Easy</th><th>Medium</th><th>Hard</th><th>挽回 / 丢失</th><th>早期错格</th><th>定格步</th></tr>@rhoRows</table></div>
-<figcaption>粗体为原参数。后三列仅统计 Easy。挽回和丢失是相对原参数的错转对、对转错题数。早期错格是逻辑第 1–3 轮可解格的最终错填数，定格步为这些格子的平均完成步。</figcaption>
-<h3>同样把 ρ 缩小十倍，三档的反应不同</h3>
-<p>ρ 从 0.001 降到 0.0001，Easy 挽回 22 题、丢失 3 题，Medium 挽回 44 题、丢失 9 题。Hard 挽回 64 题却丢失 57 题，只净增 7 题。Hard 的最高观测值出现在 0.0005，挽回 42 题、丢失 20 题。</p>
-<aside><b>风险偏好如何起作用？</b>　当置信度是 99.9%，ρ 为 0.001 时，候选步长能跨完剩余路程。降低到 0.0001 时，候选步长只跨剩余路程的 10%。实际推进还受全局下限约束。置信度可能失准，ρ 也不等于真实错误率。</aside>
-<p>这是单种子开发集探索。原参数下 Hard 的 83.6% 和同步的 29.8% 均复现先前结果。不同参数的开发集最高值只用于提出下一轮假设，正式成绩保持不变。</p>
+<h2>放慢推进，三档题目分别受益多少？</h2>
+<p>同一难度的各组使用相同的模型权重、题目和初始噪声。每题生成一次，执行 180 次前向。ρ 越小，相同置信度下的候选步长越小。同步组只按全局时间推进。</p>
+<h3>表一　整盘准确率　<span class="tag">Dev 开发集 · 每档 1,000 题</span></h3>
+<div class="wide"><table><tr><th>ρ</th><th>Easy</th><th>Medium</th><th>Hard</th></tr>@accuracyRows</table></div>
+<figcaption>蓝色粗体标出各档准确率最高的设置。正式成绩见第 9 节，使用每档 2,000 题的 Validation 正式评测集。</figcaption>
+<h3>表二　错转对 / 对转错　<span class="tag">Dev 开发集 · 每档 1,000 题 · 单位为题</span></h3>
+<div class="wide"><table><tr><th>ρ</th><th>Easy</th><th>Medium</th><th>Hard</th></tr>@changesRows</table></div>
+<figcaption>同一列内逐题对比原参数 ρ＝0.001。斜线前为原来整盘答错、现在答对的题数，斜线后为原来整盘答对、现在答错的题数。原参数行用「—」表示参照组。</figcaption>
+<aside><b>怎样读 22 / 3？</b>　Easy 在 ρ＝0.0001 时，有 22 题从错变对，3 题从对变错。答对数从 964 变为 964 ＋ 22 − 3 ＝ 983 题，准确率从 96.4% 提高到 98.3%。</aside>
+<p>同样把 ρ 从 0.001 降至 0.0001，Medium 净增 35 题，Hard 只净增 7 题。Hard 在 0.0005 时表现最好，净增 22 题。以上是单种子开发集观察。</p>
 </section>
 <section data-name="风险偏好与格子难度">
 <h2>调低风险偏好，哪些格子多走了几步？</h2>
-<p>横向看同一类格子在不同 ρ 下平均第几步定格，颜色越深，完成越晚。纵向比较同一档题目内的四类格子。同步对照全部在第 180 步定格，未画入表中。</p>
+<p><b>Dev 开发集 · 每档 1,000 题。</b>横向看同一类格子在不同 ρ 下平均第几步定格，颜色越深，完成越晚。纵向比较同一档题目内的四类格子。同步对照全部在第 180 步定格，未画入表中。</p>
 <div class="wide"><table><tr><th>题目 · 格子</th><th>0.00001</th><th>0.0001</th><th>0.0005</th><th>0.001</th><th>0.005</th><th>0.01</th></tr>@stepRows</table></div>
 <figcaption>早期、中期、晚期分别指两条规则在第 1–3 轮、第 4–6 轮、第 7 轮及以后才能确定的空格，晚期也包含规则未解格。分组仅用于事后分析。定格步是局部时间首次到达 1 的前向序号。</figcaption>
 <h3>已知格几乎不动，中晚期格变化更大</h3>

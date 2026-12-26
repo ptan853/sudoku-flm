@@ -1,6 +1,6 @@
 # Sudoku FLM · 9×9 数独求解
 
-[任务二提交摘要与三档结果表](SUBMISSION.md) · [下载正式交付包](https://github.com/ptan853/sudoku-flm/releases/tag/task2-v1.0)
+[任务二提交摘要与三档结果表](SUBMISSION.md) · [下载正式交付包](https://github.com/ptan853/sudoku-flm/releases/tag/task2-v1.1)
 
 **核心问题**　数独中有些格子只看题面就能确定，另一些需要更多上下文。我们让每格有独立的连续时间，用分类最大概率决定每一步前进的距离。高置信格子到达终点后，后续轮次可以使用它们作为上下文。
 
