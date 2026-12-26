@@ -39,12 +39,16 @@ input{width:55%;accent-color:var(--blue)}img{display:block;width:100%}.demo{bord
 @page{size:A4;margin:0}
 @media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:#fff;font-size:15.5px;line-height:1.62}main{max-width:none}section{margin:0;width:210mm;height:296.7mm;padding:13mm 16mm 16mm;position:relative;break-after:page}section:last-child{break-after:auto}footer{position:absolute;bottom:10mm;left:16mm;right:16mm;margin:0}nav,.demo{display:none}.wide{overflow:visible}a{text-decoration:none}h1{font-size:2.48em}td,th{padding:.4em .42em}h3{margin-top:.9em}p{margin:.58em 0}}
 #s13 tr:nth-child(4n+2) td{border-top:2px solid #8798bd}
-@media print{#s11,#s12,#s13{font-size:15px}#s13 td,#s13 th{padding:.27em .4em}#s14{line-height:1.62}}
+@media print{#s11,#s12,#s13{font-size:15px}#s13 td,#s13 th{padding:.27em .4em}#s15{line-height:1.62}#s14{font-size:15px;line-height:1.5}#s14 td,#s14 th{padding:.25em .4em}}
 #s12 table{table-layout:fixed;min-width:345px}
 #s12 th:first-child{width:32%}
 #s12 th[scope=row]{background:transparent;font-weight:400}
 #s12 td,#s12 th{padding:.22em .5em}
-@media print{#s12{line-height:1.5}#s12 h3{margin:.68em 0 .25em}#s12 .wide{margin:.25em 0}#s12 td,#s12 th{padding:.19em .48em}}
+@media print{.finishGuide{display:none}#s12{line-height:1.5}#s12 h3{margin:.68em 0 .25em}#s12 .wide{margin:.25em 0}#s12 td,#s12 th{padding:.19em .48em}}
+#s14 svg{display:block;width:100%;height:auto}
+#finishCounts{display:flex;flex-wrap:wrap;gap:.4em 1.1em;font-weight:600}
+#s14 .demo{margin:.5em 0;padding:.5em .8em}
+@media screen and (max-width:680px){#s14 svg{min-width:628px}#s14 figure{overflow:auto}}
 </style>
 <nav><b>Sudoku FLM</b><select aria-label="章节" onchange="location.hash=this.value">@menu</select><div><button onclick="zoomBy(-1)">字 −</button> <button onclick="zoomBy(1)">字 ＋</button> <button onclick="print()">打印 / PDF</button></div></nav>
 <main>
@@ -254,6 +258,17 @@ input{width:55%;accent-color:var(--blue)}img{display:block;width:100%}.demo{bord
 <p>Hard 取 0.0005 时，中期格多走 0.83 步，少错 168 格。晚期格多走 2.35 步，只少错 18 格。早期格反而多错 14 格。再降到 0.0001，晚期格平均第 20.89 步才定格，错格增至 2,016 个。</p>
 <aside>格子共享上下文。改变 ρ 同时改变整盘轨迹，无法单独断定某格因为多走几步而改对。延后定格的收益取决于题目与格子难度。</aside>
 </section>
+<section data-name="整盘定格与推理效率">
+<h2>到第 10 步，多少题已经定格？</h2>
+<p>从独立动态版的开发集轨迹中，取每盘 81 个数字里最后一个定格的步数。答错的题也计入。虚线表示原始 FLM 按固定预算返回结果的时刻。</p>
+<figure>@finishChart</figure>
+<div class="demo"><label for="finishStep">查看第 <b id="finishTick">10</b> 步的累计比例　</label><input type="range" min="1" max="180" value="10" id="finishStep"><output id="finishCounts" for="finishStep"></output></div>
+<h3>完成步数分布　<span class="tag">Dev · 每档 1,000 题 · ρ＝0.001</span></h3>
+<div class="wide"><table><tr><th>难度</th><th>中位步数</th><th>≤ 5 步</th><th>≤ 10 步</th><th>第 180 步</th><th>可省步数占比</th></tr>@finishRows</table></div>
+<figcaption>可省步数占比按 1 − 平均定格步 / 180 估算，假设每题可独立退出。定格只代表数字不再改变，不能据此判断答案正确，也不能推断原始 FLM 的答案何时稳定。</figcaption>
+<aside><b>为什么 Hard 的中位数只有 5 步，平均却接近 25 步？</b>　102 道题直到第 180 步才定格。按原题序每批最多 64 题，Hard 的 16 批都包含这类题。若整批一起退出，仍需每批做满 180 步。</aside>
+<p>本次评测两种方法均执行 180 次前向。要把理论节省转化为实际加速，还需移出已完成的题目，再在同一硬件上测量耗时和吞吐量。</p>
+</section>
 <section data-name="结论与局限">
 <h2>生成顺序带来了什么？</h2>
 <p>最终推荐独立均匀抽样与最大概率调度。保持 180 次前向，Hard 由 49.45% 提高至 81.10%，Medium 由 80.80% 提高至 94.20%。Easy 为 95.85%，相对自跑基线仅多解对 6 道，低于固定线索版的 98.40%。</p>
@@ -269,6 +284,25 @@ input{width:55%;accent-color:var(--blue)}img{display:block;width:100%}.demo{bord
 </section>
 </main>
 <script>
+const finishData=@finishData
+const finishInput=document.querySelector('#finishStep')
+const guide=document.createElementNS('http://www.w3.org/2000/svg','path')
+guide.setAttribute('class','finishGuide')
+guide.setAttribute('stroke','#182641')
+guide.setAttribute('stroke-dasharray','3 4')
+guide.setAttribute('stroke-width','1.5')
+document.querySelector('#s14 svg').append(guide)
+function showFinish(){
+ const t=Number(finishInput.value)
+ guide.setAttribute('d','M'+(70+715*Math.log1p(t)/Math.log1p(180))+' 52V282')
+ document.querySelector('#finishTick').textContent=t
+ document.querySelector('#finishCounts').innerHTML=Object.entries(finishData).map(([name,counts],i)=>{
+ const color=['#087963','#314ecd','#be4818','#596579'][i]
+ return '<span style="color:'+color+'">'+name+' '+(counts[t]/10).toFixed(1)+'%</span>'
+ }).join('')
+}
+finishInput.oninput=showFinish
+showFinish()
 function zoomBy(d){const r=document.documentElement;r.style.setProperty('--size',Math.max(16,Math.min(27,parseFloat(getComputedStyle(r).getPropertyValue('--size'))+d))+'px')}
 document.querySelector('#conf').oninput=function(){const v=this.value/10000,p=Math.min(100,.1/Math.max(1-v,1e-8));document.querySelector('#c').textContent=(v*100).toFixed(2)+'%';document.querySelector('#step').textContent=p.toFixed(1)+'%';document.querySelector('#fill').style.width=p+'%'}
 const slider=document.getElementById('clockStep')

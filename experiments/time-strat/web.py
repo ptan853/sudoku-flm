@@ -1,5 +1,6 @@
 """Build the self-contained report using the audited README and paired examples."""
 
+from completion import render
 import base64
 import csv
 import json
@@ -176,7 +177,13 @@ for d in ("easy", "medium", "hard"):
         rows.append(f"<tr><td>{d.title()} · {label}</td>" + "".join(cells) + "</tr>")
 s = s.replace("@stepRows", "".join(rows))
 names = re.findall('<section data-name="(.*?)">', s)
-assert len(names) == 14
+assert len(names) == 15
+svg, steps, series = render()
+s = (
+    s.replace("@finishChart", svg)
+    .replace("@finishRows", steps)
+    .replace("@finishData", series)
+)
 menu = ""
 for i, name in enumerate(names, 1):
     n = f"{i:02}"

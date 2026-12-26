@@ -1,12 +1,12 @@
 # Sudoku FLM · 9×9 数独求解
 
-[任务二提交摘要与三档结果表](SUBMISSION.md) · [下载正式交付包](https://github.com/ptan853/sudoku-flm/releases/tag/task2-v1.1)
+[任务二提交摘要与三档结果表](SUBMISSION.md) · [下载正式交付包](https://github.com/ptan853/sudoku-flm/releases/tag/task2-v1.2)
 
 **核心问题**　数独中有些格子只看题面就能确定，另一些需要更多上下文。我们让每格有独立的连续时间，用分类最大概率决定每一步前进的距离。高置信格子到达终点后，后续轮次可以使用它们作为上下文。
 
 **最终推荐方案**　逐格独立均匀时间训练、三维交错 RoPE 与最大概率调度。Hard 答对 1,622/2,000 道（81.10%），比自跑 FLM 多 633 道。Medium 为 94.20%，Easy 为 95.85%。独立版在三档均优于分层版，Easy 仍由固定线索版领先。独立版正式评测为追加对照，分层版为预登记主实验。
 
-[交互报告（下载后用浏览器打开）](docs/report.html) · [PDF 报告](docs/sudoku-flm.pdf) · [文字版](docs/report.md) · [定格顺序与难度](docs/order.md) · [风险偏好与定格步](experiments/rho-dev/discussion.md) · [方法与证据](docs/method.md) · [复现与核验](docs/reproduce.md) · [逐题样例](docs/examples.md) · [分层冻结方案](experiments/time-strat/README.md) · [独立追加方案](experiments/time-max/extension.md)
+[交互报告（下载后用浏览器打开）](docs/report.html) · [PDF 报告](docs/sudoku-flm.pdf) · [文字版](docs/report.md) · [定格顺序与难度](docs/order.md) · [整盘定格分布](docs/completion.svg) · [风险偏好与定格步](experiments/rho-dev/discussion.md) · [方法与证据](docs/method.md) · [复现与核验](docs/reproduce.md) · [逐题样例](docs/examples.md) · [分层冻结方案](experiments/time-strat/README.md) · [独立追加方案](experiments/time-max/extension.md)
 
 <!-- scores -->
 ## 当前正式结果

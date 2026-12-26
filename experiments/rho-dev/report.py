@@ -123,6 +123,18 @@ if __name__ == "__main__":
         w = csv.DictWriter(fp, fieldnames=list(rows[0]), lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
+    # One observation per puzzle, including incorrect predictions.
+    hist = {}
+    for d in hashes:
+        with np.load(archive(d, 0.001)) as z:
+            last = z["finish"].max(axis=1)
+            hist[d] = np.bincount(last, minlength=181)
+            assert hist[d][0] == 0 and hist[d].sum() == 1000
+    with (here / "completion.csv").open("w", newline="") as fp:
+        writer = csv.writer(fp, lineterminator="\n")
+        writer.writerow(["step", *hashes])
+        for t in range(1, 181):
+            writer.writerow([t, *(hist[d][t] for d in hashes)])
     discussion(rows)
     for r in rows:
         print(r["difficulty"], r["rho"], r["em_pct"], r["delta_pp"])
