@@ -1,4 +1,4 @@
-"""Build the self-contained report using the audited README and paired examples."""
+"""Build the self-contained report using the audited Markdown report and paired examples."""
 
 from completion import render
 import base64
@@ -10,7 +10,7 @@ from pathlib import Path
 root = Path("docs")
 s = Path(__file__).with_name("layout.html").read_text()
 groups = (
-    Path("README.md")
+    Path("docs/report.md")
     .read_text()
     .split("<!-- scores -->")[1]
     .split("<!-- /scores -->")[0]

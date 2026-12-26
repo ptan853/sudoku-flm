@@ -46,6 +46,13 @@ with zipfile.ZipFile(dest, "w", compression=zipfile.ZIP_DEFLATED) as z:
         content = p.read_bytes()
         z.writestr(p.as_posix(), content)
         checks.append(f"{hashlib.sha256(content).hexdigest()}  {p}")
+    if not draft:
+        # Evaluation-only references stay inside the archive, outside training paths.
+        for d in ("easy", "medium", "hard"):
+            raw = (Path("data/benchmark") / d / "validation.jsonl").read_bytes()
+            name = f"outputs/references/{d}.jsonl"
+            z.writestr(name, raw)
+            checks.append(f"{hashlib.sha256(raw).hexdigest()}  {name}")
     z.writestr("outputs/submission.sha256", "\n".join(checks) + "\n")
     z.writestr("outputs/included.txt", "\n".join(groups) + "\n")
 with zipfile.ZipFile(dest) as z:

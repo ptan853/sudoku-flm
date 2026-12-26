@@ -34,6 +34,6 @@ python experiments/time-max/entry.py eval --difficulty hard
 bash experiments/time-max/extend.sh
 ```
 
-仅复核成绩时，将随附的 audit.zip 解压到项目根目录，按[仅复核成绩](docs/reproduce.md#仅复核成绩)执行。可在浏览器离线打开[交互报告](docs/report.html)，第 3.3 节展示同一盘的生成顺序，第 5.2–5.3 节比较不同步长下的定格时间和错填情况，第 5.4–5.5 节展示整盘定格步数的概率分布和累计分布。
+核分只需从提交包根目录运行 `python verify.py`。逐项检查训练数据和开发集分析见[完整审计](docs/reproduce.md#完整审计)。可在浏览器离线打开[交互报告](docs/report.html)，第 3.3 节展示同一盘的生成顺序，第 5.2–5.3 节比较不同步长下的定格时间和错填情况，第 5.4–5.5 节展示整盘定格步数的概率分布和累计分布。
 
 [题目原文](https://app.notion.com/p/Take-Home-Exam-V3-3f5ee634c3be8094a9b8e3e8a52a867a) · [项目说明](README.md) · [方法与消融](docs/method.md) · [逐格数据](experiments/rho-dev/discussion.md)
